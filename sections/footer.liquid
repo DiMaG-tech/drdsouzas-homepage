@@ -1,0 +1,36 @@
+<footer id="footer"><img class="foot-boat" src="{{ 'boat.webp' | asset_url }}" alt="">
+  <div class="wrap">
+    <img class="foot-sig" src="{{ 'logo.webp' | asset_url }}" alt="Dr. D'Souza's">
+    <div class="foot-line">Care, carried forward.</div>
+    <div class="foot-nav">
+      <a href="/collections/pain-therapy">Shop</a>
+      <a href="/pages/about-us">Our Story</a>
+      <a href="/pages/how-we-formulate">How We Formulate</a>
+      <a href="{% if blogs['journal'].articles_count > 0 %}{{ blogs['journal'].url }}{% else %}/#journal{% endif %}">Journal</a>
+      <a href="/pages/faqs">FAQs</a>
+      <a href="/pages/contact">Contact</a>
+    </div>
+    <div class="foot-social">
+      {% if settings.instagram != blank %}<a href="{{ settings.instagram }}" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" class="dot"/></svg></a>{% endif %}
+      <a href="https://wa.me/{{ settings.whatsapp }}" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-3.9A8.3 8.3 0 1 1 8.4 19z"/><path d="M9.2 8.4c.3-.5.7-.5 1-.3l.9 1.9c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.6 2.2 2.8 2.8l.5-.5c.2-.2.5-.3.8-.2l1.9.9c.3.2.3.7-.2 1-1 .7-2.4.8-3.6.1-1.8-1-3.2-2.4-4.1-4.2-.6-1.1-.4-2.2.7-2.8z" class="fill"/></svg></a>
+    </div>
+    <div class="foot-legal">
+      <span>&copy; {{ 'now' | date: '%Y' }} Dr. D'Souza's</span>
+      <span>
+        <a href="/pages/shipping-policy">Shipping</a>
+        <a href="/pages/replacement-policy">Replacement</a>
+        <a href="/pages/cancellation-and-refund-policy">Cancellation &amp; Refunds</a>
+        <a href="/pages/terms-and-conditions">Terms</a>
+        <a href="/pages/privacy-policy">Privacy</a>
+        <a href="#" class="js-cookie-settings">Cookie settings</a>
+      </span>
+    </div>
+    <div class="foot-unit">DR. D'SOUZA'S &nbsp;·&nbsp; A unit of KSAC Hospitals (I) Pvt. Ltd.</div>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Footer",
+  "settings": []
+}
+{% endschema %}

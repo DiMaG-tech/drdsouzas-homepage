@@ -1,0 +1,27 @@
+<a class="skip" href="#main">Skip to content</a>
+<nav id="nav" aria-label="Main"><div class="wrap">
+  <a href="/" class="nav-logo"><img src="{{ 'logo-nav.png' | asset_url }}" width="460" height="265" alt="{{ shop.name | escape }}"></a>
+  <div class="nav-links">{%- if section.settings.menu != blank and section.settings.menu.links.size > 0 -%}{%- for l in section.settings.menu.links -%}<a href="{{ l.url }}"{% if l.active %} class="cur"{% endif %}>{{ l.title | escape }}</a>{%- endfor -%}{%- else -%}<a href="/collections/pain-therapy">Shop</a><a href="/#quiz">Find Your Therapy</a><a href="/pages/about-us">Our Story</a><a href="/pages/how-we-formulate">How We Formulate</a><a href="/pages/faqs">FAQs</a>{%- endif -%}<a href="/collections/pain-therapy" class="nav-cta">{{ section.settings.cta }}</a></div>
+  <div class="nav-icons"><a href="/search" aria-label="Search"><svg viewBox="0 0 24 24" aria-label="Search"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.5" y2="16.5"/></svg></a><a href="/cart" class="cart" aria-label="Bag"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg><i class="cart-count" id="cartCount">{{ cart.item_count }}</i></a><button type="button" class="burger" id="burger" aria-label="Menu" aria-controls="mobmenu" aria-expanded="false"><span></span><span></span><span></span></button></div>
+</div></nav>
+<div class="mobmenu" id="mobmenu" inert><button type="button" class="close" id="mobclose" aria-label="Close menu">&times;</button>{%- if section.settings.menu != blank and section.settings.menu.links.size > 0 -%}{%- for l in section.settings.menu.links -%}<a href="{{ l.url }}"{% if l.active %} class="cur"{% endif %}>{{ l.title | escape }}</a>{%- endfor -%}{%- else -%}<a href="/collections/pain-therapy">Shop</a><a href="/#quiz">Find Your Therapy</a><a href="/pages/about-us">Our Story</a><a href="/pages/how-we-formulate">How We Formulate</a><a href="/pages/faqs">FAQs</a><a href="/pages/contact">Contact</a>{%- endif -%}</div>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "info": "Leave empty to use the approved menu."
+    },
+    {
+      "type": "text",
+      "id": "cta",
+      "label": "Button text",
+      "default": "Shop the Range"
+    }
+  ]
+}
+{% endschema %}

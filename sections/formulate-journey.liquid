@@ -1,0 +1,47 @@
+<section class="jot" id="journey">
+  <div class="wrap">
+    <div class="j-head">
+      <div class="eyebrow reveal">{{ section.settings.text_2 }}</div>
+      <h2 class="reveal d1">{{ section.settings.text_1 }}</h2>
+    </div>
+    <div class="j-grid" id="jGrid">
+      <div class="j-track" aria-hidden="true">
+        <div class="j-rail"><i id="jFill"></i></div>
+        <div class="j-bottle" id="jBottle"><img src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 1600 }}{% else %}{{ 'product-oil-v2.webp' | asset_url }}{% endif %}" alt=""></div>
+      </div>
+      <ol class="j-steps" id="jSteps"></ol>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Formulate Journey",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Heading: Six steps from formulation to yo...",
+      "default": "Six steps from formulation to your door."
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Label: The journey of trust",
+      "default": "The journey of trust"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1",
+      "info": "Leave empty to use the image that ships with the design."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Formulate Journey",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,34 @@
+{
+  "sections": {
+    "formulate_hero": {
+      "type": "formulate-hero"
+    },
+    "formulate_approach": {
+      "type": "formulate-approach"
+    },
+    "formulate_ingredients": {
+      "type": "formulate-ingredients"
+    },
+    "formulate_journey": {
+      "type": "formulate-journey"
+    },
+    "formulate_certifications": {
+      "type": "formulate-certifications"
+    },
+    "formulate_memo": {
+      "type": "formulate-memo"
+    },
+    "formulate_consult": {
+      "type": "formulate-consult"
+    }
+  },
+  "order": [
+    "formulate_hero",
+    "formulate_approach",
+    "formulate_ingredients",
+    "formulate_journey",
+    "formulate_certifications",
+    "formulate_memo",
+    "formulate_consult"
+  ]
+}

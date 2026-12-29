@@ -1,0 +1,24 @@
+<section class="p-hero"><img class="mural" src="{{ 'mural-corner.webp' | asset_url }}" alt=""><div class="wrap">
+  <div class="crumbs"><a href="/">Home</a><span>/</span><span class="cur">Your bag</span></div>
+  <h1>Your bag</h1>
+</div></section>
+<section class="p-body"><div class="wrap"><div class="solo">
+{% if cart.item_count > 0 %}
+<form action="/cart" method="post" novalidate>
+{% for item in cart.items %}<div class="bag-row">
+  {% if item.image %}<img src="{{ item.image | image_url: width: 200, height: 200, crop: 'center' }}" width="96" height="96" alt="{{ item.product.title | escape }}">{% else %}<span></span>{% endif %}
+  <div><h2><a href="{{ item.url }}">{{ item.product.title | escape }}</a></h2><div class="meta">{% unless item.product.has_only_default_variant %}{{ item.variant.title | escape }} &middot; {% endunless %}{{ item.final_price | money }}</div><a class="rm" href="{{ item.url_to_remove }}">Remove</a></div>
+  <input type="number" name="updates[]" min="0" value="{{ item.quantity }}" aria-label="Quantity of {{ item.product.title | escape }}">
+  <div class="amt">{{ item.final_line_price | money }}</div>
+</div>{% endfor %}
+<div class="bag-foot"><p>{% if cart.total_price >= 50000 %}Your order ships free.{% else %}Add {{ 50000 | minus: cart.total_price | money }} more for free shipping. A flat {{ 5000 | money }} applies below {{ 50000 | money }}.{% endif %} We ship within India only. Your delivery estimate is shown at checkout.</p>
+<div><div class="t">Subtotal {{ cart.total_price | money }}</div><p>Inclusive of all taxes.</p><div class="acts"><button type="submit" name="update" class="btn btn-line">Update bag</button><button type="submit" name="checkout" class="btn btn-dark">Checkout</button></div></div></div>
+</form>
+{% else %}<p style="margin-bottom:22px">Your bag is empty.</p><a href="/collections/pain-therapy" class="btn btn-dark">Shop the range</a>{% endif %}
+</div></div></section>
+{% schema %}
+{
+  "name": "Bag",
+  "settings": []
+}
+{% endschema %}

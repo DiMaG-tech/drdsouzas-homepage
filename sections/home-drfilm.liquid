@@ -1,0 +1,47 @@
+<section class="drfilm">
+  <div class="drfilm-inner">
+    <div class="eyebrow">{{ section.settings.text_4 }}</div>
+    <h2>{{ section.settings.text_1 }}</h2>
+    <p class="drfilm-sub">{{ section.settings.text_2 }}</p>
+    <button class="drfilm-play" aria-label="Play film"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+    <p class="drfilm-note">{{ section.settings.text_3 }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home Drfilm",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Heading: Why put your own name on it?",
+      "default": "Why put your own name on it?"
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text: A short film with Dr. Saji D'Sou...",
+      "default": "A short film with Dr. Saji D'Souza, on the moment a physician practising since 1998 decided to stand behind a product."
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Text: Film coming soon",
+      "default": "Film coming soon"
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Label: In his words",
+      "default": "In his words"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Drfilm",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

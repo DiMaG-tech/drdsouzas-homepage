@@ -1,0 +1,44 @@
+<section class="matcher" id="match">
+  <img class="boat" src="{{ 'boat.webp' | asset_url }}" alt="">
+  <div class="wrap m-grid">
+    <div class="m-head">
+      <div class="eyebrow reveal">{{ section.settings.text_3 }}</div>
+      <h2 class="reveal d1">{{ section.settings.text_1 }}</h2>
+      <p class="reveal d2">{{ section.settings.text_2 }}</p>
+      <div class="m-prev reveal d3" id="mPrev" aria-hidden="true"><div class="cap"><span id="mpCat"></span><b id="mpName"></b><i id="mpTl"></i></div></div>
+    </div>
+    <div class="m-rows" id="mRows"></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Match",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Heading: Every pain is different. So is e...",
+      "default": "Every pain is different. So is every therapy."
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text: Start with what you are experien...",
+      "default": "Start with what you are experiencing. We will point you to the format made for it."
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Label: Find your therapy",
+      "default": "Find your therapy"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Match",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

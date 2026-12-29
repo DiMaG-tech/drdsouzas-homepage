@@ -1,0 +1,72 @@
+<section class="c-hero" id="top">
+  <img class="mural-corner" src="{{ 'mural-corner.webp' | asset_url }}" alt="">
+  <div class="halo"></div>
+  <div class="wrap">
+    <div class="crumbs"><a href="/#shop">Shop</a><span>/</span><span class="cur">Pain Therapy</span></div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow">{{ section.settings.text_3 }}</span>
+        <h1>{{ section.settings.text_1 }}</h1>
+        <p>{{ section.settings.text_2 }}</p>
+        <div class="hero-ctas">
+          <a href="#shop" class="btn btn-amber">{{ section.settings.text_4 }}</a>
+          <a href="#match" class="btn btn-ghost">{{ section.settings.text_5 }}</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="frame"><img src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 1600 }}{% else %}{{ 'range-v2.webp' | asset_url }}{% endif %}" alt="The Dr. D'Souza's Pain Therapy range"><span class="shot">Reference visual</span></div>
+        <div class="formats-chip"><b>5</b><span>Formats<br>One system of care</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection C Hero",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Heading: Pain is your body's way of start...",
+      "default": "Pain is your body's way of <em>starting a conversation.</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text: Pain is often the first sign tha...",
+      "default": "Pain is often the first sign that something within the body needs attention. Whether it arises from muscle fatigue, joint degeneration, inflammation, injury, poor posture or an underlying medical condition, pain itself is rarely the disease. More often, it is the body's way of asking us to look deeper."
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Label: The Pain Therapy Collection",
+      "default": "The Pain Therapy Collection"
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Button: Shop all five",
+      "default": "Shop all five"
+    },
+    {
+      "type": "text",
+      "id": "text_5",
+      "label": "Button: Find my therapy",
+      "default": "Find my therapy"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1: The Dr. D'Souza's Pain Therapy range",
+      "info": "Leave empty to use the image that ships with the design."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection C Hero",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

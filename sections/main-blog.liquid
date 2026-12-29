@@ -1,0 +1,13 @@
+<section class="p-hero"><img class="mural" src="{{ 'mural-corner.webp' | asset_url }}" alt=""><div class="wrap">
+  <div class="crumbs"><a href="/">Home</a><span>/</span><span class="cur">{{ blog.title | escape }}</span></div>
+  <h1>{{ blog.title | escape }}</h1>
+</div></section>
+<section class="p-body"><div class="wrap"><div class="solo">
+{% paginate blog.articles by 12 %}{% if blog.articles.size > 0 %}<div class="pgrid">{% for a in blog.articles %}<a class="item" href="{{ a.url }}">{% if a.image %}<div class="im wide"><img src="{{ a.image | image_url: width: 800 }}" width="800" height="500" alt="{{ a.image.alt | escape }}" loading="lazy"></div>{% endif %}<div class="bd"><h2>{{ a.title | escape }}</h2><p>{{ a.excerpt_or_content | strip_html | truncatewords: 22 }}</p></div></a>{% endfor %}</div>{% if paginate.pages > 1 %}<nav class="pager" aria-label="Pages" style="position:static;background:none;box-shadow:none;backdrop-filter:none">{% if paginate.previous %}<a href="{{ paginate.previous.url }}">Previous</a>{% endif %}<span>Page {{ paginate.current_page }} of {{ paginate.pages }}</span>{% if paginate.next %}<a href="{{ paginate.next.url }}">Next</a>{% endif %}</nav>{% endif %}{% else %}<p>Articles are on their way.</p>{% endif %}{% endpaginate %}
+</div></div></section>
+{% schema %}
+{
+  "name": "Journal",
+  "settings": []
+}
+{% endschema %}

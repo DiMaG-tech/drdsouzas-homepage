@@ -1,0 +1,53 @@
+<section class="chance" id="chance">
+  <div class="c-grid">
+    <div class="c-img"><img src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 1600 }}{% else %}{{ 'massage-2.webp' | asset_url }}{% endif %}" alt="A hand on a patient's shoulder" loading="lazy"><span class="shot">Reference visual</span></div>
+    <div class="c-text">
+      <p class="pre reveal">{{ section.settings.text_1 }}</p>
+      <h2 class="reveal d1">{{ section.settings.text_2 }}</h2>
+      <div class="c-lines">
+        <div class="reveal"><span>Every</span>consultation carried someone's <b>hope.</b></div>
+        <div class="reveal d1"><span>Every</span>decision carried someone's <b>future.</b></div>
+        <div class="reveal d2"><span>Every</span>outcome carried <b>our name.</b></div>
+      </div>
+      <p class="c-close reveal">{{ section.settings.text_3 }}</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Chance",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Text: But the people who walked throug...",
+      "default": "But the people who walked through our doors deserved nothing less."
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Heading: They did not come searching for ...",
+      "default": "They did not come searching for philosophy. <em>They came searching for another chance.</em>"
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Text: That responsibility shaped us lo...",
+      "default": "That responsibility shaped us long before it shaped our products."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1: A hand on a patient's shoulder",
+      "info": "Leave empty to use the image that ships with the design."
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Chance",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,73 @@
+<section class="story" id="story">
+  <div class="wrap story-grid">
+    <figure class="story-photo reveal">
+      <img src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 1600 }}{% else %}{{ 'dr-saji-dsouza.webp' | asset_url }}{% endif %}" alt="Dr. Saji D'Souza, Founder, KSAC Hospitals" loading="lazy">
+      <figcaption><b>Dr. Saji D'Souza</b><span>BAMS, Kerala University &nbsp;·&nbsp; MS, Rajiv Gandhi University &nbsp;·&nbsp; Founder, KSAC Hospitals</span></figcaption>
+    </figure>
+    <div class="story-copy">
+      <div class="eyebrow reveal">{{ section.settings.text_5 }}</div>
+      <h2 class="reveal d1">{{ section.settings.text_1 }}</h2>
+      <p class="reveal d2">{{ section.settings.text_2 }}</p>
+      <p class="reveal d2">{{ section.settings.text_3 }}</p>
+      <div class="chapter reveal d3">
+        <h3>{{ section.settings.text_4 }}</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.7"/></svg>Doctor-formulated</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.7"/></svg>Refined through clinical practice since 1998</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.7"/></svg>Manufactured at an AYUSH GMP-certified facility</li>
+          <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.6 2.6L16 9.7"/></svg>Rooted in Indian Ayurvedic knowledge</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Coming soon Story",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Heading: Born from practice. Made for eve...",
+      "default": "Born from practice.<br><em>Made for everyday life.</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text: Dr. D'Souza's is built on a simp...",
+      "default": "Dr. D'Souza's is built on a simple belief: Ayurveda should be part of everyday life, not something you turn to only when discomfort strikes."
+    },
+    {
+      "type": "textarea",
+      "id": "text_3",
+      "label": "Text: Backed by decades of clinical ex...",
+      "default": "Backed by decades of clinical experience and the expertise of Dr. Saji D'Souza, we're bringing time-tested Ayurvedic knowledge into thoughtfully developed everyday therapies."
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Heading: A new chapter in Ayurveda",
+      "default": "A new chapter in Ayurveda"
+    },
+    {
+      "type": "text",
+      "id": "text_5",
+      "label": "Label: Our story",
+      "default": "Our story"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1: Dr. Saji D'Souza, Founder, KSAC Hospital",
+      "info": "Leave empty to use the image that ships with the design."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Coming soon Story",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

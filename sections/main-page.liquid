@@ -1,0 +1,13 @@
+<section class="p-hero"><img class="mural" src="{{ 'mural-corner.webp' | asset_url }}" alt=""><div class="wrap">
+  <div class="crumbs"><a href="/">Home</a><span>/</span><span class="cur">{{ page.title | escape }}</span></div>
+  <h1>{{ page.title | escape }}</h1>
+</div></section>
+<section class="p-body"><div class="wrap"><div class="rte">
+{{ page.content }}
+</div></div></section>
+{% schema %}
+{
+  "name": "Page",
+  "settings": []
+}
+{% endschema %}

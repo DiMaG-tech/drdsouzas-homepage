@@ -1,0 +1,22 @@
+<footer>
+  <img class="boat" src="{{ 'boat.webp' | asset_url }}" alt="">
+  <div class="wrap">
+    <img class="foot-sig" src="{{ 'logo.webp' | asset_url }}" alt="Dr. D'Souza's">
+    <div class="foot-line">Ayurveda, made for everyday life.</div>
+    <div class="foot-unit">Dr. D'Souza's &nbsp;·&nbsp; A unit of KSAC Hospitals (I) Pvt. Ltd.</div>
+    <div class="foot-copy">&copy; {{ 'now' | date: '%Y' }} Dr. D'Souza's. All rights reserved.</div>
+  </div>
+{% if template.name == 'password' %}<details class="staff"><summary>Team login</summary>{% form 'storefront_password' %}<label for="spw">Store password</label><input id="spw" type="password" name="password" autocomplete="current-password" required><button type="submit">Enter</button>{{ form.errors | default_errors }}{% endform %}</details>{% endif %}</footer>
+
+{% schema %}
+{
+  "name": "Coming soon Footer",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Coming soon Footer",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

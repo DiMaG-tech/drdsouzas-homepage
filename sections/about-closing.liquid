@@ -1,0 +1,47 @@
+<section class="closing" id="closing">
+  <img class="boat" src="{{ 'boat.webp' | asset_url }}" alt="">
+  <div class="wrap">
+    <p class="pre reveal">{{ section.settings.text_1 }}</p>
+    <h2 class="reveal d1">{{ section.settings.text_2 }}</h2>
+    <div class="c-three reveal d2"><span>This is why we exist.</span><span>This is the work we have inherited.</span><span>This is the future we choose to build.</span></div>
+    <div class="c-ctas reveal d3"><a href="/collections/pain-therapy" class="btn btn-dark">{{ section.settings.text_3 }}</a><a href="/#quiz" class="btn btn-ghost">{{ section.settings.text_4 }}</a></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Closing",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Text: If, generations from now, Dr. D'...",
+      "default": "If, generations from now, Dr. D'Souza's is remembered for anything, let it not be for the number of products we created."
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Heading: Let it be because we refused to ...",
+      "default": "Let it be because we refused to <em>lower the standard.</em>"
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Button: Shop the range",
+      "default": "Shop the range"
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Button: Find your therapy",
+      "default": "Find your therapy"
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Closing",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

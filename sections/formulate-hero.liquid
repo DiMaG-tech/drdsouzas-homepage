@@ -1,0 +1,44 @@
+<section class="hero" id="top">
+  <img class="hero-bg" src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 1600 }}{% else %}{{ 'ing-tila.webp' | asset_url }}{% endif %}" alt=""><span class="shot hero-shot">Reference visual</span>
+  <div class="shade"></div>
+  <img class="mural" src="{{ 'mural-corner.webp' | asset_url }}" alt="">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a><span>/</span><span class="cur">How We Formulate</span></div>
+    <span class="eyebrow">{{ section.settings.text_2 }}</span>
+    <h1><span class="ln"><span>Quality is decided long</span></span><span class="ln"><span>before a product is <em>made.</em></span></span></h1>
+    <p class="sub">{{ section.settings.text_1 }}</p>
+  </div>
+  <div class="scrollcue">Scroll<i></i></div>
+</section>
+
+{% schema %}
+{
+  "name": "Formulate Hero",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Text: Every Dr. D'Souza's formulation ...",
+      "default": "Every Dr. D'Souza's formulation starts in clinical practice, draws on classical Ayurveda and is manufactured at an AYUSH GMP-certified facility."
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Label: How we formulate",
+      "default": "How we formulate"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1",
+      "info": "Leave empty to use the image that ships with the design."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Formulate Hero",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

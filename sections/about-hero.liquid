@@ -1,0 +1,44 @@
+<section class="hero" id="top">
+  <img class="hero-bg" src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 1600 }}{% else %}{{ 'massage-1.webp' | asset_url }}{% endif %}" alt=""><span class="shot hero-shot">Reference visual</span>
+  <div class="shade"></div>
+  <img class="mural" src="{{ 'mural-corner.webp' | asset_url }}" alt="">
+  <div class="wrap">
+    <div class="crumbs"><a href="/">Home</a><span>/</span><span class="cur">Our Story</span></div>
+    <span class="eyebrow">{{ section.settings.text_2 }}</span>
+    <h1 id="heroH1"><span class="ln"><span>History has never</span></span><span class="ln"><span>been changed by those</span></span><span class="ln"><span>who accepted the world</span></span><span class="ln"><span><em>as it was.</em></span></span></h1>
+    <p class="sub">{{ section.settings.text_1 }}</p>
+  </div>
+  <div class="scrollcue">Scroll<i></i></div>
+</section>
+
+{% schema %}
+{
+  "name": "About Hero",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Text: It has always been changed by th...",
+      "default": "It has always been changed by those who refused to believe that humanity had already discovered its best answers."
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Label: Why we exist",
+      "default": "Why we exist"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1",
+      "info": "Leave empty to use the image that ships with the design."
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Hero",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

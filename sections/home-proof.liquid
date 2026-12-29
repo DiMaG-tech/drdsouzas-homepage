@@ -1,0 +1,82 @@
+<section class="proof" id="proof"><img class="cert-corner" src="{{ 'mural-corner.webp' | asset_url }}" alt="">
+  <div class="wrap">
+    <div class="eyebrow" style="color:var(--amber)">{{ section.settings.text_8 }}</div>
+    <h2 class="reveal">{{ section.settings.text_1 }}</h2>
+    <p class="sub reveal d1">{{ section.settings.text_2 }}</p>
+    <div class="cert-support-label reveal">Manufactured to standard</div>
+    <div class="cert-grid">
+      <div class="cert-item reveal"><svg viewBox="0 0 24 24"><path d="M2 21h20"/><path d="M4 21v-8l5 3v-3l5 3V8l5 3v7"/></svg><div><h4>{{ section.settings.text_3 }}</h4><p>{{ section.settings.text_4 }}</p></div></div>
+      <div class="cert-item reveal"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M8.5 13l-1.5 8L12 18.5 17 21l-1.5-8"/></svg><div><h4>{{ section.settings.text_5 }}</h4><p>{{ section.settings.text_6 }}</p></div></div>
+    </div>
+    <p class="cert-note reveal">{{ section.settings.text_7 }}</p>
+    <div class="sec-cta-wrap reveal"><a href="/collections/pain-therapy" class="btn btn-amber">{{ section.settings.text_9 }}</a></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home Proof",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Heading: The proof is the practice.",
+      "default": "The proof is the practice."
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text: Almost three decades of clinical...",
+      "default": "Almost three decades of clinical practice, thousands of patients, and a doctor willing to put his own name on the result. That is our first proof. The certifications held by our manufacturing partner support it."
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Heading: AYUSH GMP",
+      "default": "AYUSH GMP"
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Text: Manufactured at an AYUSH GMP-cer...",
+      "default": "Manufactured at an AYUSH GMP-certified facility"
+    },
+    {
+      "type": "text",
+      "id": "text_5",
+      "label": "Heading: ISO 9001:2015",
+      "default": "ISO 9001:2015"
+    },
+    {
+      "type": "text",
+      "id": "text_6",
+      "label": "Text: Quality management, held by our ...",
+      "default": "Quality management, held by our manufacturing facility"
+    },
+    {
+      "type": "textarea",
+      "id": "text_7",
+      "label": "Text: These certifications are held by...",
+      "default": "These certifications are held by our manufacturing partner's facility, not by Dr. D'Souza's. They reflect manufacturing and quality standards, not claims of treatment or cure. Official certificate marks will be displayed once verified."
+    },
+    {
+      "type": "text",
+      "id": "text_8",
+      "label": "Label: The Standards Behind What We Mak...",
+      "default": "The Standards Behind What We Make"
+    },
+    {
+      "type": "text",
+      "id": "text_9",
+      "label": "Button: Shop with Confidence",
+      "default": "Shop with Confidence"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Proof",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,46 @@
+{
+  "sections": {
+    "about_hero": {
+      "type": "about-hero"
+    },
+    "about_question": {
+      "type": "about-question"
+    },
+    "about_journey": {
+      "type": "about-journey"
+    },
+    "about_founder": {
+      "type": "about-founder"
+    },
+    "about_chance": {
+      "type": "about-chance"
+    },
+    "about_values": {
+      "type": "about-values"
+    },
+    "about_standard": {
+      "type": "about-standard"
+    },
+    "about_work": {
+      "type": "about-work"
+    },
+    "about_closing": {
+      "type": "about-closing"
+    },
+    "about_consult": {
+      "type": "about-consult"
+    }
+  },
+  "order": [
+    "about_hero",
+    "about_question",
+    "about_journey",
+    "about_founder",
+    "about_chance",
+    "about_values",
+    "about_standard",
+    "about_work",
+    "about_closing",
+    "about_consult"
+  ]
+}

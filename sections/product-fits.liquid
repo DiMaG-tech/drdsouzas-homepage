@@ -1,0 +1,49 @@
+<section class="fits" id="fits">
+  <div class="wrap fits-grid">
+    <div class="fits-side">
+      <div class="eyebrow reveal">{{ section.settings.text_3 }}</div>
+      <h2 class="reveal d1">{{ section.settings.text_1 }}</h2>
+      <p class="intro reveal d2">{{ section.settings.text_2 }}</p>
+      <a href="#top" class="btn btn-dark reveal d3">{{ section.settings.text_4 }}</a>
+    </div>
+    <ul class="fit-list" id="fitList"></ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Fits",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Heading: Made for you if…",
+      "default": "Made for you if…"
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text: The Oil is the slow format in th...",
+      "default": "The Oil is the slow format in the range. If your day allows a few unhurried minutes, it fits."
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Label: Who this format fits",
+      "default": "Who this format fits"
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Button: Back to the product",
+      "default": "Back to the product"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Fits",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

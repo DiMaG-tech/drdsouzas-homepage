@@ -1,0 +1,41 @@
+<section class="journal" id="journal">
+  <div class="wrap">
+    <div class="journal-head reveal">
+      <div><div class="eyebrow">{{ section.settings.text_2 }}</div><h2>{{ section.settings.text_1 }}</h2></div>
+      <a href="/#journal" class="btn btn-dark">{{ section.settings.text_3 }}</a>
+    </div>
+    <div class="jgrid" id="journalGrid"></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Journal",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Heading: Read more before your next ritua...",
+      "default": "Read more before your next ritual."
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Label: The Dr. D'Souza's Journal",
+      "default": "The Dr. D'Souza's Journal"
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Button: Read the Journal",
+      "default": "Read the Journal"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Journal",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

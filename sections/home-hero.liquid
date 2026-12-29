@@ -1,0 +1,43 @@
+<section class="hero">
+  <img class="hero-img" src="{{ 'hero-bg.webp' | asset_url }}" alt=""><div class="hero-shade"></div><img class="mural-corner" src="{{ 'mural-corner.webp' | asset_url }}" alt=""><div class="halo"></div>
+  <div class="hero-inner">
+    <img class="hero-logo" src="{{ 'logo.webp' | asset_url }}" alt="Dr. D'Souza's">
+    <h1>{{ section.settings.text_1 }}</h1>
+    <p class="sub">{{ section.settings.text_2 }}</p>
+    <div class="cta-row"><a href="/collections/pain-therapy" class="btn btn-amber">{{ section.settings.text_3 }}</a><a href="#quiz" class="btn btn-ghost" style="color:var(--bone)"><span>Find My Therapy</span></a></div>
+    
+  </div>
+  <div class="scrollcue">Scroll<i></i></div>
+</section>
+
+{% schema %}
+{
+  "name": "Home Hero",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Heading: Clinically perfected Ayurveda, m...",
+      "default": "Clinically perfected Ayurveda,<br><em>made for everyday life.</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text: Ayurveda, as we have known it si...",
+      "default": "Ayurveda, as we have known it since 1998. Formulated in practice, refined over decades, and finally made to live with you."
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Button: Discover the Range",
+      "default": "Discover the Range"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Hero",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

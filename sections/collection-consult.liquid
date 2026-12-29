@@ -1,0 +1,29 @@
+<section class="consult">
+  <div class="wrap"><p>{{ section.settings.text_1 }}</p><a class="btn btn-amber consult-btn" href="https://www.ksachospitals.com/?utm_source=drdsouzas&amp;utm_medium=website&amp;utm_campaign=consult_referral" target="_blank" rel="noopener">{{ section.settings.text_2 }}</a></div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Consult",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Text: Every Dr. D’Souza’s formulation ...",
+      "default": "Every Dr. D’Souza’s formulation is created with utmost care. If your concern persists despite use, it may require personalised clinical attention."
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Button: Consult the KSAC Clinical Team",
+      "default": "Consult the KSAC Clinical Team"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Consult",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

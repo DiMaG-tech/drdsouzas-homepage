@@ -1,0 +1,39 @@
+<section class="help"><div class="wrap"><div><h2>{{ section.settings.text_1 }}</h2><p>{{ section.settings.text_2 }}</p></div><div class="acts"><a href="https://wa.me/{{ settings.whatsapp }}" target="_blank" rel="noopener" class="btn btn-amber">{{ section.settings.text_3 }}</a><a href="/pages/contact" class="btn btn-ghost">{{ section.settings.text_4 }}</a></div></div></section>
+
+{% schema %}
+{
+  "name": "Help band",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Heading: Still need help?",
+      "default": "Still need help?"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Text: Our WhatsApp assistant is availa...",
+      "default": "Our WhatsApp assistant is available 24/7."
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Button: Chat on WhatsApp",
+      "default": "Chat on WhatsApp"
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Button: Contact us",
+      "default": "Contact us"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Help band",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,54 @@
+<section class="shop" id="shop">
+  <div class="wrap">
+    <div class="shop-head">
+      <div><div class="eyebrow reveal">{{ section.settings.text_4 }}</div><h2 class="reveal d1">{{ section.settings.text_1 }}</h2></div>
+      <p class="reveal d2">{{ section.settings.text_2 }}</p>
+    </div>
+    <div class="filterbar" id="filterbar">
+      <div class="inner">
+        <div class="chips" id="chips" role="tablist" aria-label="Filter by format"></div>
+        <div class="count" id="count"></div>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <p class="grid-note">{{ section.settings.text_3 }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Shop",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Heading: Choose the therapy that's right ...",
+      "default": "Choose the therapy that's right for you."
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text: Five Ayurvedic formats, each wit...",
+      "default": "Five Ayurvedic formats, each with its own reason to exist. Open any product to see who it is best suited for."
+    },
+    {
+      "type": "textarea",
+      "id": "text_3",
+      "label": "Text: Product visuals are reference re...",
+      "default": "Product visuals are reference renders. Final pack shots, names and prices follow the photoshoot and product approval."
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Label: Shop the collection",
+      "default": "Shop the collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Shop",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,47 @@
+<section class="reviews" id="reviews">
+  <img class="cert-corner" src="{{ 'mural-corner.webp' | asset_url }}" alt="">
+  <div class="wrap rev-grid">
+    <div>
+      <div class="eyebrow reveal">{{ section.settings.text_3 }}</div>
+      <h2 class="reveal d1">{{ section.settings.text_1 }}</h2>
+      <p class="lede reveal d2">{{ section.settings.text_2 }}</p>
+      <div class="rev-proof reveal d3">
+        <div><b>1998</b><span>Practising since</span></div>
+        <div><b>Doctor-led</b><span>Formulated in practice</span></div>
+      </div>
+    </div>
+    <div class="slots reveal d1" id="slots"></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Reviews",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Heading: Real reviews, the moment they ar...",
+      "default": "Real reviews, the moment they are real."
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text: We will not show reviews we do n...",
+      "default": "We will not show reviews we do not have. Verified customer reviews open here after launch. Until then, our proof is the practice."
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Label: Reviews",
+      "default": "Reviews"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Reviews",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

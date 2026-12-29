@@ -1,0 +1,13 @@
+<section class="p-hero"><img class="mural" src="{{ 'mural-corner.webp' | asset_url }}" alt=""><div class="wrap">
+  <div class="crumbs"><a href="/">Home</a><span>/</span><span class="cur">Search</span></div>
+  <h1>Search</h1>
+</div></section>
+<section class="p-body"><div class="wrap"><div class="solo">
+<form class="s-form" action="/search" role="search"><input type="search" name="q" value="{{ search.terms | escape }}" placeholder="Search products and pages" aria-label="Search"><button class="btn btn-dark" type="submit">Search</button></form>{% if search.performed %}{% paginate search.results by 24 %}{% if search.results_count == 0 %}<p>No results for "{{ search.terms | escape }}".</p>{% else %}<div class="pgrid">{% for p in search.results %}{% if p.object_type == 'product' %}<a class="item" href="{{ p.url }}"><div class="im">{% if p.featured_image %}<img src="{{ p.featured_image | image_url: width: 700 }}" width="700" height="700" alt="{{ p.featured_image.alt | default: p.title | escape }}" loading="lazy">{% endif %}</div><div class="bd"><h2>{{ p.title | escape }}</h2><p>{% if p.price > 0 %}{% if p.price_varies %}From {% endif %}{{ p.price | money }}{% else %}Price on confirmation{% endif %}</p></div></a>{% else %}<a class="item" href="{{ p.url }}"><div class="bd"><h2>{{ p.title | escape }}</h2><p>{{ p.content | strip_html | truncatewords: 18 }}</p></div></a>{% endif %}{% endfor %}</div>{% if paginate.pages > 1 %}<nav class="pager" aria-label="Pages" style="position:static;background:none;box-shadow:none;backdrop-filter:none">{% if paginate.previous %}<a href="{{ paginate.previous.url }}">Previous</a>{% endif %}<span>Page {{ paginate.current_page }} of {{ paginate.pages }}</span>{% if paginate.next %}<a href="{{ paginate.next.url }}">Next</a>{% endif %}</nav>{% endif %}{% endif %}{% endpaginate %}{% endif %}
+</div></div></section>
+{% schema %}
+{
+  "name": "Search",
+  "settings": []
+}
+{% endschema %}

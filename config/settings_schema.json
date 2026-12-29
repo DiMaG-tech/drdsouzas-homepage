@@ -1,0 +1,50 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Dr. D'Souza's",
+    "theme_version": "1.0.0",
+    "theme_author": "DiMag",
+    "theme_documentation_url": "https://dimag.agency",
+    "theme_support_url": "https://dimag.agency"
+  },
+  {
+    "name": "Contact and social",
+    "settings": [
+      {
+        "type": "text",
+        "id": "whatsapp",
+        "label": "WhatsApp number",
+        "info": "Country code first, digits only.",
+        "default": "919063608811"
+      },
+      {
+        "type": "text",
+        "id": "instagram",
+        "label": "Instagram link",
+        "info": "The icon stays hidden until this is filled."
+      }
+    ]
+  },
+  {
+    "name": "Launch checks",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "show_draft_notes",
+        "label": "Show draft notes",
+        "info": "Shows the \"Draft\", \"Reference visual\" and \"TBC\" tags. Turn off only when that content is final and approved.",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon"
+      }
+    ]
+  }
+]

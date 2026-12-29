@@ -1,0 +1,36 @@
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">{{ section.settings.text_2 }}</div>
+      <h2>{{ section.settings.text_1 }}</h2>
+      <span class="flag">Draft &middot; answers marked TBC await approved product information</span>
+    </div>
+    <div class="faq-list" id="faqList"></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Faq",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Heading: Before you reach for it.",
+      "default": "Before you reach for it."
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Label: Questions",
+      "default": "Questions"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Faq",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

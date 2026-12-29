@@ -1,0 +1,38 @@
+<section class="journey" id="journey">
+  <div class="j-pin" id="jPin">
+    <div class="j-sticky">
+      <div class="wrap j-head">
+        <div><div class="eyebrow">{{ section.settings.text_2 }}</div><h2>{{ section.settings.text_1 }}</h2></div>
+        <div class="j-count" aria-hidden="true"><b id="jNow">01</b> / <span id="jTotal">07</span></div>
+      </div>
+      <div class="j-rail-wrap"><div class="j-rail" id="jRail"><div class="j-fill" id="jFill"></div></div></div>
+      <div class="wrap j-bar"><div class="j-line"><i id="jLine"></i></div><div class="j-marks" id="jMarks"></div></div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Journey",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Heading: That belief became a life's work...",
+      "default": "That belief became a life's work."
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Label: Our journey",
+      "default": "Our journey"
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Journey",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

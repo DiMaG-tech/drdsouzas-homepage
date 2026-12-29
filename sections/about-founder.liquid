@@ -1,0 +1,57 @@
+<section class="founder" id="founder">
+  <div class="wrap f-grid">
+    <div class="f-photo reveal"><img id="fImg" src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 1600 }}{% else %}{{ 'dr-saji-dsouza-portrait.webp' | asset_url }}{% endif %}" alt="Dr. Saji D'Souza, Ayurvedic Physician"><span class="note">Dr. Saji D'Souza &middot; Founder</span></div>
+    <div>
+      <div class="eyebrow reveal">{{ section.settings.text_3 }}</div>
+      <h2 class="reveal d1">{{ section.settings.text_1 }}</h2>
+      <div class="f-role reveal d1">Ayurvedic Physician &middot; Formulator</div>
+      <div class="f-creds reveal d2"><span>BAMS, Kerala University</span><span>MS, Rajiv Gandhi University</span><span>Founder, KSAC Hospitals</span></div>
+      <p class="f-quote reveal d2">{{ section.settings.text_2 }}</p>
+      <div class="f-demand">
+        <div class="lbl reveal">That conviction was never easy. It demanded</div>
+        <div class="f-row reveal"><b>Patience</b><span class="vs">where</span><s><span>shortcuts were tempting</span></s></div>
+        <div class="f-row reveal d1"><b>Evidence</b><span class="vs">where</span><s><span>assumptions were comfortable</span></s></div>
+        <div class="f-row reveal d2"><b>Discipline</b><span class="vs">where</span><s><span>compromise was profitable</span></s></div>
+      </div>
+      <a class="f-film reveal" href="/#doctor"><span class="pl"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span><b>Why put your own name on it?</b><span>A short film with Dr. Saji D'Souza. Coming soon.</span></span></a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Founder",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Heading: Dr. Saji D'Souza",
+      "default": "Dr. Saji D'Souza"
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text: For more than three decades, Dr....",
+      "default": "For more than three decades, Dr. Saji D'Souza refused to accept that Ayurveda should be defended through sentiment or protected by history alone."
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Label: The physician behind the name",
+      "default": "The physician behind the name"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1: Dr. Saji D'Souza, Ayurvedic Physician",
+      "info": "Leave empty to use the image that ships with the design."
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Founder",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

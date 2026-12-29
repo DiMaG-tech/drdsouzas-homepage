@@ -1,0 +1,77 @@
+<section class="heritage" id="heritage">
+  <div class="wrap">
+    <div class="heritage-open">
+      <p class="reveal">{{ section.settings.text_1 }}</p>
+      <p class="reveal d1">{{ section.settings.text_2 }}</p>
+    </div>
+    <figure class="heritage-archive reveal">
+      <img src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 1600 }}{% else %}{{ 'heritage-1998.webp' | asset_url }}{% endif %}" alt="Our hospital in its early days, 1998">
+      <figcaption><span class="cap-yr">1998</span><span class="cap-txt">Where it began, one patient at a time.</span></figcaption>
+    </figure>
+    <div class="timeline" id="timeline">
+      <div class="tl-line"><div class="tl-fill" id="tlFill"></div></div>
+      <div class="tl-row reveal"><span class="tl-node"></span><div class="tl-yr">1998</div><div class="tl-txt">Clinical practice begins.</div></div>
+      <div class="tl-row reveal"><span class="tl-node"></span><div class="tl-yr">Since then</div><div class="tl-txt">Thousands of patient interactions later, formulations are refined through practice.</div></div>
+      <div class="tl-row reveal"><span class="tl-node"></span><div class="tl-yr">Decades</div><div class="tl-txt">Experience becomes something that can travel beyond our hospital.</div></div>
+      <div class="tl-row reveal"><span class="tl-node"></span><div class="tl-yr">Today</div><div class="tl-txt">The formulations refined through years of practice become Dr. D'Souza's.</div></div>
+    </div>
+    <figure class="heritage-modern reveal">
+      <img src="{% if section.settings.image_2 != blank %}{{ section.settings.image_2 | image_url: width: 1600 }}{% else %}{{ 'range-v2.webp' | asset_url }}{% endif %}" alt="Dr. D'Souza's today">
+      <figcaption><span class="cap-yr">Today</span><span class="cap-txt">The clinical practice, distilled into what you can hold.</span></figcaption>
+    </figure>
+    <div class="heritage-close">
+      <h2 class="reveal">{{ section.settings.text_3 }}</h2>
+      <a href="/pages/about-us" class="btn btn-dark reveal d1 sec-cta">{{ section.settings.text_4 }}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home Heritage",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Text: This didn't start as a product l...",
+      "default": "This didn't start as a product line."
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Text: It started with patients.",
+      "default": "It started with patients."
+    },
+    {
+      "type": "textarea",
+      "id": "text_3",
+      "label": "Heading: Dr. D'Souza's leaves our hospita...",
+      "default": "Dr. D'Souza's leaves our hospital.<br>And comes home with you."
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Button: Read Our Story",
+      "default": "Read Our Story"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1: Our hospital in its early days, 1998",
+      "info": "Leave empty to use the image that ships with the design."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image 2: Dr. D'Souza's today",
+      "info": "Leave empty to use the image that ships with the design."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Heritage",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

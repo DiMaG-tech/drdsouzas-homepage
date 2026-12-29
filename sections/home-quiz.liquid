@@ -1,0 +1,57 @@
+<section class="quiz" id="quiz">
+  <img class="quiz-corner ql" src="{{ 'mural-corner.webp' | asset_url }}" alt=""><img class="quiz-corner qr" src="{{ 'mural-corner.webp' | asset_url }}" alt=""><img class="quiz-boat" src="{{ 'boat.webp' | asset_url }}" alt="">
+  <div class="wrap">
+    <div class="quiz-inner">
+      <div class="eyebrow">{{ section.settings.text_3 }}</div>
+      <h2>{{ section.settings.text_1 }}</h2>
+      <p class="intro">{{ section.settings.text_2 }}</p>
+      <div class="quiz-card">
+        <div id="qStage">
+          <div class="q-count" id="qCount">Question 1 of 6</div>
+          <div class="q-text" id="qText"></div>
+          <div class="q-options" id="qOptions"></div>
+          <div class="q-bar"><i id="qFill"></i></div>
+        </div>
+        <div class="q-result" id="qResult">
+          <div class="rlabel">Your match</div>
+          <h3 id="rName"></h3>
+          <p id="rWhy"></p>
+          <a href="/collections/pain-therapy" class="btn btn-dark" id="rCta">View My Match</a>
+        </div>
+      </div>
+      <div class="q-disclaimer">This isn't a diagnosis. It's simply a quicker way to find the format that may best fit your routine.</div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home Quiz",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Heading: Not sure where to start?",
+      "default": "Not sure where to start?"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Text: Find your therapy in under a min...",
+      "default": "Find your therapy in under a minute."
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Label: Find your therapy",
+      "default": "Find your therapy"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Quiz",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

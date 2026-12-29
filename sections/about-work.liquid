@@ -1,0 +1,70 @@
+<section class="work" id="work">
+  <div class="wrap w-grid">
+    <div>
+      <div class="eyebrow reveal">{{ section.settings.text_6 }}</div>
+      <h2 class="reveal d1">{{ section.settings.text_1 }}</h2>
+      <p class="lede reveal d2">{{ section.settings.text_2 }}</p>
+    </div>
+    <div>
+      <div class="w-list">
+        <div class="w-card reveal"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><p>{{ section.settings.text_3 }}</p></div>
+        <div class="w-card reveal d1"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><p>{{ section.settings.text_4 }}</p></div>
+        <div class="w-card reveal d2"><span class="ic"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><p>{{ section.settings.text_5 }}</p></div>
+      </div>
+      <div class="w-gen reveal d2">
+        <div><b>Not to preserve a legacy.</b>But to expand it.</div>
+        <div><b>Not to protect what has been achieved.</b>But to discover what is still possible.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Work",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Heading: We have more than just experienc...",
+      "default": "We have more than just experience. <em>We have unfinished work.</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text: One day, the products we create ...",
+      "default": "One day, the products we create today will be replaced by better ones. The methods we use will evolve. Science will advance. Healthcare will change. It should and so should we. But there is one thing that must remain unchanged: the standard by which we choose to build."
+    },
+    {
+      "type": "textarea",
+      "id": "text_3",
+      "label": "Text: The work of demonstrating that A...",
+      "default": "The work of demonstrating that Ayurveda should never be limited by the expectations placed upon it."
+    },
+    {
+      "type": "textarea",
+      "id": "text_4",
+      "label": "Text: The work of proving that discipl...",
+      "default": "The work of proving that discipline and tradition are not opponents, but partners."
+    },
+    {
+      "type": "textarea",
+      "id": "text_5",
+      "label": "Text: The work of building a future wh...",
+      "default": "The work of building a future where confidence in Ayurveda is earned through integrity, clinical thinking and uncompromising standards."
+    },
+    {
+      "type": "text",
+      "id": "text_6",
+      "label": "Label: What comes next",
+      "default": "What comes next"
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Work",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

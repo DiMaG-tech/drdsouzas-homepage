@@ -1,0 +1,42 @@
+<section class="ingredients" id="ingredients">
+  <div class="wrap">
+    <div class="ing-head reveal">
+      <div class="eyebrow">{{ section.settings.text_2 }}</div>
+      <h2>{{ section.settings.text_1 }}</h2>
+    </div>
+    <div class="ing-list" id="ingList"></div>
+    <div class="sec-cta-wrap reveal"><a href="/pages/how-we-formulate" class="btn btn-amber">{{ section.settings.text_3 }}</a></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home Ingredients",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Heading: Ayurveda has always known its in...",
+      "default": "Ayurveda has always known its ingredients.<br>We think you should too."
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Label: Inside the formulation",
+      "default": "Inside the formulation"
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Button: See How We Formulate",
+      "default": "See How We Formulate"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Ingredients",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

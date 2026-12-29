@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#271611">
+<link rel="canonical" href="{{ canonical_url }}">
+{% if settings.favicon != blank %}<link rel="icon" href="{{ settings.favicon | image_url: width: 48, height: 48 }}">{% endif %}
+{%- liquid
+  assign bundle = 'base'
+  if template.name == 'index'
+    assign bundle = 'home'
+  elsif template.name == 'product'
+    assign bundle = 'product'
+  elsif template.name == 'collection' and template.suffix == 'pain-therapy'
+    assign bundle = 'collection'
+  elsif template.name == 'page' and template.suffix == 'about-us'
+    assign bundle = 'about'
+  elsif template.name == 'page' and template.suffix == 'how-we-formulate'
+    assign bundle = 'formulate'
+  endif
+-%}
+<title>{% if template.name == 'index' and page_title == shop.name %}{{ shop.name | escape }} | Ayurveda, made for everyday life{% else %}{{ page_title | escape }}{% unless page_title contains shop.name %} | {{ shop.name | escape }}{% endunless %}{% endif %}</title>
+{% render 'social-meta' %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+{%- assign css = 'dds-' | append: bundle | append: '.css' -%}
+{%- assign js = 'dds-' | append: bundle | append: '.js' -%}
+{{ css | asset_url | stylesheet_tag }}
+{{ 'dds-store.css' | asset_url | stylesheet_tag }}
+{% render 'dds-data' %}
+<noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
+{{ content_for_header }}
+</head>
+<body class="t-{{ template.name }}{% unless settings.show_draft_notes %} hide-drafts{% endunless %}">
+{% sections 'header-group' %}
+<main id="main">{{ content_for_layout }}</main>
+{% sections 'footer-group' %}
+{% if settings.whatsapp != blank %}<a class="wa-float" id="waFloat" href="https://wa.me/{{ settings.whatsapp }}" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp, available 24/7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-3.9A8.3 8.3 0 1 1 8.4 19z"/><path d="M9.2 8.4c.3-.5.7-.5 1-.3l.9 1.9c.1.3 0 .6-.2.8l-.5.5c.6 1.2 1.6 2.2 2.8 2.8l.5-.5c.2-.2.5-.3.8-.2l1.9.9c.3.2.3.7-.2 1-1 .7-2.4.8-3.6.1-1.8-1-3.2-2.4-4.1-4.2-.6-1.1-.4-2.2.7-2.8z"/></svg><span>Chat with us</span></a>{% endif %}
+<div class="dds-toast" id="ddsToast" role="status" aria-live="polite"></div>
+<script src="{{ 'dds-store.js' | asset_url }}" defer></script>
+<script src="{{ js | asset_url }}" defer></script>
+</body>
+</html>

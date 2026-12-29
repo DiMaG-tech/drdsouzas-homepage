@@ -1,0 +1,44 @@
+<section class="values" id="values">
+  <div class="wrap">
+    <div class="v-head">
+      <div class="eyebrow reveal">{{ section.settings.text_2 }}</div>
+      <h2 class="reveal d1">{{ section.settings.text_1 }}</h2>
+    </div>
+    <div class="v-grid">
+      <ul class="v-list" id="vList"></ul>
+      <div class="v-panel" id="vPanel" aria-live="polite">
+        <img class="mural" src="{{ 'mural-corner.webp' | asset_url }}" alt="">
+        <div class="big" aria-hidden="true">&ldquo;</div>
+        <blockquote id="vQuote"></blockquote>
+        <div class="src">From &ldquo;Why we exist&rdquo;</div>
+      </div>
+    </div>
+    <div class="v-foot reveal"><span>Because that is how every great field of medicine has evolved.</span><span>And Ayurveda deserves nothing less.</span></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Values",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Heading: The future of Ayurveda will be s...",
+      "default": "The future of Ayurveda will be shaped by those willing to demand more from it than anyone else."
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Label: What we stand for",
+      "default": "What we stand for"
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Values",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

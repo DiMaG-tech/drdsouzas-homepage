@@ -1,0 +1,55 @@
+<section class="doctor" id="doctor">
+  <div class="doctor-photo"><img src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 1600 }}{% else %}{{ 'dr-saji-dsouza-home.webp' | asset_url }}{% endif %}" alt="Dr. Saji D'Souza, Ayurvedic Physician"><span class="frame-note">Dr. Saji D'Souza · Founder</span></div>
+  <div class="doctor-text">
+    <div class="eyebrow reveal">{{ section.settings.text_3 }}</div>
+    <h2 class="reveal d1">{{ section.settings.text_1 }}</h2>
+    <div class="role reveal d1">Ayurvedic Physician · Formulator</div>
+    <div class="creds reveal d1">BAMS, Kerala University · MS, Rajiv Gandhi University · Founder, KSAC Hospitals</div>
+    <p class="reveal d2">{{ section.settings.text_2 }}</p>
+    <div class="cta-row left reveal d2"><a href="/pages/about-us" class="btn btn-ghost" style="color:var(--bone)"><span>Meet Dr. D'Souza</span></a><a href="https://www.ksachospitals.com/?utm_source=drdsouzas&amp;utm_medium=website&amp;utm_campaign=consult_referral" target="_blank" rel="noopener" class="btn btn-amber">{{ section.settings.text_4 }}</a></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home Doctor",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Heading: Dr. Saji D'Souza",
+      "default": "Dr. Saji D'Souza"
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text: A pioneer of evidence-based Ayur...",
+      "default": "A pioneer of evidence-based Ayurveda, practising since 1998. Dr. Saji pairs classical therapy with modern diagnostic investigation, documenting outcomes through objective before-and-after medical reports. He works across spine, neuro, joint and chronic pain, and treats only where Ayurveda can make a measurable difference."
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Label: Born from clinical practice. Bui...",
+      "default": "Born from clinical practice. Built for everyday life."
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Button: Consult the KSAC Clinical Team",
+      "default": "Consult the KSAC Clinical Team"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1: Dr. Saji D'Souza, Ayurvedic Physician",
+      "info": "Leave empty to use the image that ships with the design."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Doctor",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

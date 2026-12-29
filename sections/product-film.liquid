@@ -1,0 +1,27 @@
+<section class="film" aria-label="Texture and application film">
+  <video autoplay muted loop playsinline preload="metadata" poster="{{ 'film_poster.jpg' | asset_url }}">
+    <source src="{{ 'massage-film-lite.mp4' | asset_url }}" type="video/mp4">
+  </video>
+  <div class="film-shade"></div>
+  <div class="film-cap"><div class="wrap"><span class="eyebrow">{{ section.settings.text_1 }}</span><span class="note">Placeholder film &middot; final footage after the shoot</span></div></div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Film",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Label: Texture & application",
+      "default": "Texture &amp; application"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Film",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

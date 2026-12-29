@@ -1,0 +1,45 @@
+<section class="difference" id="difference">
+  <div class="diff-track" id="diffTrack">
+    <div class="diff-sticky">
+      <div class="diff-text">
+        <div class="diff-eyebrow">{{ section.settings.text_2 }}</div>
+        <div class="diff-num" id="diffNum">01</div>
+        <div class="diff-statement" id="diffStatement">Refined through practice.</div>
+      </div>
+      <div class="diff-visual" id="diffVisual"></div>
+      <div class="diff-progress" id="diffDots"></div>
+    </div>
+  </div>
+  <div class="diff-foot">
+    <div class="diff-foot-inner">
+      <svg class="shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M12 8v6M9.5 11h5"/></svg>
+      <div><p>{{ section.settings.text_1 }}</p><small>Specific wording and claims will undergo regulatory approval before publication.</small></div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home Difference",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Text: And we intend to keep it that wa...",
+      "default": "And we intend to keep it that way."
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Label: The Dr. D'Souza difference",
+      "default": "The Dr. D'Souza difference"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Difference",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

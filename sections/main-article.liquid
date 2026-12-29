@@ -1,0 +1,13 @@
+<section class="p-hero"><img class="mural" src="{{ 'mural-corner.webp' | asset_url }}" alt=""><div class="wrap">
+  <div class="crumbs"><a href="/">Home</a><span>/</span><span class="cur">{{ article.title | escape }}</span></div>
+  <h1>{{ article.title | escape }}</h1><p>{{ article.published_at | date: "%d %B %Y" }}</p>
+</div></section>
+<section class="p-body"><div class="wrap"><div class="rte">
+{% if article.image %}<img src="{{ article.image | image_url: width: 1400 }}" width="{{ article.image.width }}" height="{{ article.image.height }}" alt="{{ article.image.alt | escape }}">{% endif %}{{ article.content }}<script type="application/ld+json">{{ article | structured_data }}</script>
+</div></div></section>
+{% schema %}
+{
+  "name": "Article",
+  "settings": []
+}
+{% endschema %}

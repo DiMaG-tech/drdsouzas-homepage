@@ -1,0 +1,70 @@
+<section class="fmt" id="format">
+  <div class="wrap fmt-grid">
+    <div>
+      <div class="eyebrow reveal">{{ section.settings.text_4 }}</div>
+      <h2 class="reveal d1">{{ section.settings.text_1 }}</h2>
+      <p class="reveal d2">{{ section.settings.text_2 }}</p>
+      <p class="reveal d2">{{ section.settings.text_3 }}</p>
+      <div class="facts reveal d3">
+        <div><span>Format</span><b>Massage oil</b></div>
+        <div><span>Pace</span><b>A slow ritual</b></div>
+        <div><span>Best moment</span><b>End of the day</b></div>
+      </div>
+    </div>
+    <div class="fmt-visual reveal d1">
+      <img src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 1600 }}{% else %}{{ 'massage-1.webp' | asset_url }}{% endif %}" alt="Warm oil poured into cupped hands">
+      <div class="inset"><img src="{% if section.settings.image_2 != blank %}{{ section.settings.image_2 | image_url: width: 1600 }}{% else %}{{ 'massage-2.webp' | asset_url }}{% endif %}" alt="Shoulder massage"></div>
+      <span class="shot">Reference visual</span>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Format",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Heading: For when care deserves time.",
+      "default": "For when care<br><em>deserves time.</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text: Some care is quick. This one is ...",
+      "default": "Some care is quick. This one is not meant to be. Pain Relief Oil is the massage format in the range: warmed between the palms, worked in slowly and given the time a tired body asks for."
+    },
+    {
+      "type": "textarea",
+      "id": "text_3",
+      "label": "Text: It belongs to the moments when y...",
+      "default": "It belongs to the moments when you can stop, sit down and let care take its course, on your own or in the hands of someone close to you."
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Label: What this format is for",
+      "default": "What this format is for"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1: Warm oil poured into cupped hands",
+      "info": "Leave empty to use the image that ships with the design."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image 2: Shoulder massage",
+      "info": "Leave empty to use the image that ships with the design."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Format",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

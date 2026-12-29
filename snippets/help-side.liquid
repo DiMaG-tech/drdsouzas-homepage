@@ -1,0 +1,3 @@
+<aside class="side" aria-label="Help and policies"><div class="lbl">Help &amp; policies</div>
+{%- assign side = 'contact|Contact us,faqs|FAQs,shipping-policy|Shipping policy,replacement-policy|Replacement policy,cancellation-and-refund-policy|Cancellation & refund policy,terms-and-conditions|Terms & conditions,privacy-policy|Privacy policy' | split: ',' -%}
+{%- for row in side -%}{%- assign r = row | split: '|' -%}<a href="/pages/{{ r[0] }}"{% if page.handle == r[0] %} class="on" aria-current="page"{% endif %}>{{ r[1] | escape }}</a>{%- endfor -%}</aside>

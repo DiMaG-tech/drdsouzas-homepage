@@ -1,0 +1,65 @@
+<section class="doctor" id="why">
+  <div class="doctor-photo"><img src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 1600 }}{% else %}{{ 'dr-saji-dsouza-portrait.webp' | asset_url }}{% endif %}" alt="Dr. Saji D'Souza, Ayurvedic Physician"><span class="frame-note">Dr. Saji D'Souza &middot; Founder</span></div>
+  <div class="doctor-text">
+    <div class="eyebrow reveal">{{ section.settings.text_4 }}</div>
+    <h2 class="reveal d1">{{ section.settings.text_1 }}</h2>
+    <p class="reveal d2">{{ section.settings.text_2 }}</p>
+    <p class="reveal d2">{{ section.settings.text_3 }}</p>
+    <div class="sig reveal d3">
+      <b>Dr. Saji D'Souza</b>
+      <div class="role">Ayurvedic Physician &middot; Formulator</div>
+      <div class="creds">BAMS, Kerala University &middot; MS, Rajiv Gandhi University &middot; Founder, KSAC Hospitals</div>
+    </div>
+    <a href="/#doctor" class="btn btn-ghost reveal d3" style="color:var(--bone);align-self:flex-start">{{ section.settings.text_5 }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Why",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Heading: Pain is your body's way of start...",
+      "default": "Pain is your body's way of <em>starting a conversation.</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text: Pain is often the first sign tha...",
+      "default": "Pain is often the first sign that something within the body needs attention. Pain itself is rarely the disease. More often, it is the body's way of asking us to look deeper."
+    },
+    {
+      "type": "textarea",
+      "id": "text_3",
+      "label": "Text: While lasting recovery begins wi...",
+      "default": "While lasting recovery begins with understanding and treating the underlying cause, everyday life cannot always wait. Work continues. Families need us. Responsibilities remain. During that time, people deserve products that help them move more comfortably and recover more confidently."
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Label: Why Dr. D'Souza created it",
+      "default": "Why Dr. D'Souza created it"
+    },
+    {
+      "type": "text",
+      "id": "text_5",
+      "label": "Button: Meet Dr. D'Souza",
+      "default": "Meet Dr. D'Souza"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1: Dr. Saji D'Souza, Ayurvedic Physician",
+      "info": "Leave empty to use the image that ships with the design."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Why",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

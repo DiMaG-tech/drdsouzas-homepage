@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main_contact": {
+      "type": "main-contact"
+    },
+    "help_band": {
+      "type": "help-band"
+    }
+  },
+  "order": [
+    "main_contact",
+    "help_band"
+  ]
+}

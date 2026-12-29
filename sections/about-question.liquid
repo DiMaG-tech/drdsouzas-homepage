@@ -1,0 +1,42 @@
+<section class="question" id="question">
+  <div class="wrap q-inner">
+    <p class="q-lead hl">Every great advancement began with a question that others had stopped asking. We began with one of our own.</p>
+    <h2 class="q-big hl">What if Ayurveda has never reached its fullest potential?</h2>
+    <p class="q-mid hl">Not because it lacked wisdom. But because we stopped asking more of it.</p>
+    <div class="pivot">
+      <div class="reveal"><small>For generations</small>Ayurveda has been celebrated for its heritage.</div>
+      <span class="arr reveal d1" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      <div class="reveal d2"><small>Our choice</small>We chose to dedicate our lives to its future.</div>
+    </div>
+    <div class="q-pair">
+      <p class="reveal">{{ section.settings.text_1 }}</p>
+      <p class="reveal d1">{{ section.settings.text_2 }}</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Question",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Text: The true measure of any system o...",
+      "default": "<b>The true measure of any system of medicine is not how long it has existed.</b>It is how many lives it continues to transform."
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text: A tradition does not become extr...",
+      "default": "<b>A tradition does not become extraordinary because it has survived centuries.</b>It becomes extraordinary when every generation has the courage to make it stronger than the one they inherited."
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Question",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

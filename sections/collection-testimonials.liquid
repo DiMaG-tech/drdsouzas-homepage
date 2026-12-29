@@ -1,0 +1,46 @@
+<section class="testi" id="testimonials">
+  <div class="wrap">
+    <div class="t-head">
+      <div>
+        <div class="eyebrow reveal">{{ section.settings.text_3 }}</div>
+        <h2 class="reveal d1">{{ section.settings.text_1 }}</h2>
+        <p class="reveal d2">{{ section.settings.text_2 }}</p>
+      </div>
+      <div class="t-nav reveal d2"><button type="button" id="tPrev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" id="tNext" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="t-track reveal d1" id="tTrack"></div>
+    <div class="t-foot"><div class="t-dots" id="tDots"></div><span>Testimonials are published only from verified purchases.</span></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Testimonials",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Heading: From the people who reach for it...",
+      "default": "From the people who reach for it."
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text: Only verified customer testimoni...",
+      "default": "Only verified customer testimonials will appear here. Until launch, each card shows where a real review will sit."
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Label: In their words",
+      "default": "In their words"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Testimonials",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

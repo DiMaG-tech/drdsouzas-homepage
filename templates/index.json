@@ -1,0 +1,70 @@
+{
+  "sections": {
+    "home_hero": {
+      "type": "home-hero"
+    },
+    "home_trustbar": {
+      "type": "home-trustbar"
+    },
+    "home_film": {
+      "type": "home-film"
+    },
+    "home_therapy": {
+      "type": "home-therapy"
+    },
+    "home_hurt": {
+      "type": "home-hurt"
+    },
+    "home_heritage": {
+      "type": "home-heritage"
+    },
+    "home_doctor": {
+      "type": "home-doctor"
+    },
+    "home_drfilm": {
+      "type": "home-drfilm"
+    },
+    "home_ingredients": {
+      "type": "home-ingredients"
+    },
+    "home_difference": {
+      "type": "home-difference"
+    },
+    "home_emotion": {
+      "type": "home-emotion"
+    },
+    "home_quiz": {
+      "type": "home-quiz"
+    },
+    "home_shop": {
+      "type": "home-shop"
+    },
+    "home_proof": {
+      "type": "home-proof"
+    },
+    "home_journal": {
+      "type": "home-journal"
+    },
+    "home_consult": {
+      "type": "home-consult"
+    }
+  },
+  "order": [
+    "home_hero",
+    "home_trustbar",
+    "home_film",
+    "home_therapy",
+    "home_hurt",
+    "home_heritage",
+    "home_doctor",
+    "home_drfilm",
+    "home_ingredients",
+    "home_difference",
+    "home_emotion",
+    "home_quiz",
+    "home_shop",
+    "home_proof",
+    "home_journal",
+    "home_consult"
+  ]
+}

@@ -1,0 +1,40 @@
+<section class="emotion">
+  <img class="emotion-img" src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 1600 }}{% else %}{{ 'home-care.webp' | asset_url }}{% endif %}" alt=""><div class="emotion-shade"></div>
+  <div class="emotion-inner">
+    <h2 class="reveal">{{ section.settings.text_1 }}</h2>
+    <div class="sig reveal d1">Dr. Saji D'Souza</div>
+    <a href="/collections/pain-therapy" class="btn btn-amber reveal d2 sec-cta">{{ section.settings.text_2 }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home Emotion",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Heading: “For optimal results, have it ap...",
+      "default": "“For optimal results,<br>have it applied by someone<br>who loves you most.”"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Button: Shop the Range",
+      "default": "Shop the Range"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1",
+      "info": "Leave empty to use the image that ships with the design."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Emotion",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

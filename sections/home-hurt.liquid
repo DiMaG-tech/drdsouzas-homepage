@@ -1,0 +1,61 @@
+<section class="hurt" id="hurt">
+  <div class="hurt-head reveal"><div class="eyebrow">{{ section.settings.text_4 }}</div><h2>{{ section.settings.text_1 }}</h2><p>{{ section.settings.text_2 }}</p></div>
+  <div class="hurt-track" id="hurtTrack">
+    <div class="hurt-sticky">
+      <div class="hurt-visual"><img class="hurt-img" id="hurtImg" alt=""><div class="hurt-shade"></div><div class="hurt-emerge" id="hurtEmerge"></div>
+        <div class="hurt-clock" id="hurtClock"><svg class="clockface" viewBox="0 0 200 200" aria-hidden="true"><circle class="cf-ring" cx="100" cy="100" r="90"/><g class="cf-ticks"></g><line class="cf-hour" id="cfHour" x1="100" y1="100" x2="100" y2="58"/><line class="cf-min" id="cfMin" x1="100" y1="100" x2="100" y2="34"/><circle class="cf-cap" cx="100" cy="100" r="4.5"/></svg></div>
+        <div class="hurt-prod" id="hurtProd"></div>
+        <div class="hurt-progress" id="hurtDots"></div>
+      </div>
+      <div class="hurt-body" id="hurtBody"></div>
+    </div>
+  </div>
+  <div class="hurt-end">
+    <h2 class="reveal">{{ section.settings.text_3 }}</h2>
+    <a href="#quiz" class="btn btn-amber reveal d1">{{ section.settings.text_5 }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home Hurt",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Heading: Where does your day hurt?",
+      "default": "Where does your day hurt?"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Text: Your pain changes with the hours...",
+      "default": "Your pain changes with the hours. Scroll through one day."
+    },
+    {
+      "type": "textarea",
+      "id": "text_3",
+      "label": "Heading: Your pain changes with your day....",
+      "default": "Your pain changes with your day.<br>Your therapy can too."
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Label: The signature experience",
+      "default": "The signature experience"
+    },
+    {
+      "type": "text",
+      "id": "text_5",
+      "label": "Button: Find My Therapy",
+      "default": "Find My Therapy"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Hurt",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

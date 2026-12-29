@@ -1,0 +1,41 @@
+<section class="closing">
+  <img class="boat" src="{{ 'boat.webp' | asset_url }}" alt="">
+  <div class="wrap">
+    <div class="eyebrow reveal">{{ section.settings.text_3 }}</div>
+    <h2 class="reveal d1">{{ section.settings.text_1 }}</h2>
+    <p class="reveal d2">{{ section.settings.text_2 }}</p>
+    <div class="soon-pill eyebrow reveal d3"><i></i>Coming soon</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Coming soon Closing",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Heading: Care, carried forward.",
+      "default": "Care, carried forward."
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Text: What began with patients in 1998...",
+      "default": "What began with patients in 1998 is now finding its way into homes."
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Label: Dr. D'Souza's",
+      "default": "Dr. D'Souza's"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Coming soon Closing",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

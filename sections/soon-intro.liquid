@@ -1,0 +1,33 @@
+<section class="intro">
+  <div class="wrap">
+    <div class="eyebrow reveal">{{ section.settings.text_2 }}</div>
+    <p class="narr reveal d1">{{ section.settings.text_1 }}</p>
+    <div class="triad reveal d2"><span>Thoughtfully formulated</span><span>Rooted in Ayurveda</span><span>Made for the way you live</span></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Coming soon Intro",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Text: Since 1998, we've been refining ...",
+      "default": "Since 1998, we've been refining Ayurvedic formulations through years of clinical practice. Now, we're bringing that experience <em>beyond the hospital and into your everyday life.</em>"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Label: Dr. D'Souza's",
+      "default": "Dr. D'Souza's"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Coming soon Intro",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

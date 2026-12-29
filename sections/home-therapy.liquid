@@ -1,0 +1,45 @@
+<section class="therapy on-dark" id="therapy">
+  <div class="wrap">
+    <div class="therapy-head reveal">
+      <div class="eyebrow">{{ section.settings.text_2 }}</div>
+      <h2>{{ section.settings.text_1 }}</h2>
+    </div>
+    <div class="selector" id="selector"></div>
+    <div class="therapy-body">
+      <div class="therapy-visual" id="therapyVisual"><div class="prodwrap" id="therapyProduct"></div></div>
+      <div class="therapy-info">
+        <div class="step-tag" id="tStep">ROLL</div>
+        <h3 id="tName">Pain Relief Roll-On</h3>
+        <div class="lead" id="tLead">Quick. Precise. Made to move.</div>
+        <p class="desc" id="tDesc">Targeted relief you can carry in a pocket. Glide it exactly where it is needed and get back to your day.</p>
+        <a href="/collections/pain-therapy" class="btn btn-amber" id="tCta">Explore the Roll-On</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home Therapy",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Heading: Every pain is different. So is e...",
+      "default": "Every pain is different.<br>So is every therapy."
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Label: Choose your therapy",
+      "default": "Choose your therapy"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Therapy",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

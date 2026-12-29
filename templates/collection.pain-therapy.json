@@ -1,0 +1,42 @@
+{
+  "sections": {
+    "collection_c_hero": {
+      "type": "collection-c-hero"
+    },
+    "collection_trustbar": {
+      "type": "collection-trustbar"
+    },
+    "collection_shop": {
+      "type": "collection-shop"
+    },
+    "collection_match": {
+      "type": "collection-match"
+    },
+    "collection_story": {
+      "type": "collection-story"
+    },
+    "collection_advice": {
+      "type": "collection-advice"
+    },
+    "collection_journey": {
+      "type": "collection-journey"
+    },
+    "collection_testimonials": {
+      "type": "collection-testimonials"
+    },
+    "collection_consult": {
+      "type": "collection-consult"
+    }
+  },
+  "order": [
+    "collection_c_hero",
+    "collection_trustbar",
+    "collection_shop",
+    "collection_match",
+    "collection_story",
+    "collection_advice",
+    "collection_journey",
+    "collection_testimonials",
+    "collection_consult"
+  ]
+}

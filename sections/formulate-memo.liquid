@@ -1,0 +1,40 @@
+<section class="memo" id="memo">
+  <img class="boat" src="{{ 'boat.webp' | asset_url }}" alt="">
+  <div class="wrap">
+    <p class="m-quote" id="mQuote"><span class="m1">Anyone can manufacture a product.</span><span class="m2">We believe <em>trust</em> must be manufactured first.</span></p>
+    <p class="m-small reveal">{{ section.settings.text_1 }}</p>
+    <div class="m-ctas reveal d1"><a href="/collections/pain-therapy" class="btn btn-dark">{{ section.settings.text_2 }}</a><a href="/pages/about-us" class="btn btn-ghost">{{ section.settings.text_3 }}</a></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Formulate Memo",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Text: And we never consider a formulat...",
+      "default": "And we never consider a formulation finished. As research evolves, so do our products."
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Button: Shop the range",
+      "default": "Shop the range"
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Button: Read our story",
+      "default": "Read our story"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Formulate Memo",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

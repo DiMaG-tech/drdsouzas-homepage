@@ -1,0 +1,46 @@
+<section class="ingredients" id="ingredients">
+  <div class="wrap">
+    <div class="ing-head reveal">
+      <span class="eyebrow">{{ section.settings.text_3 }}</span>
+      <h2>{{ section.settings.text_1 }}</h2>
+      <span class="flag">Shown for layout &middot; final list follows the approved formulation</span>
+    </div>
+    <div class="ing-grid" id="ingGrid"></div>
+    <div class="principle reveal">
+      <p>{{ section.settings.text_2 }}</p>
+      <a href="/pages/how-we-formulate" class="tlink">How we formulate &rarr;</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Ingredients",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Heading: Four ingredients. Each one earns...",
+      "default": "Four ingredients.<br>Each one earns its place."
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text: “An ingredient is never included...",
+      "default": "“An ingredient is never included because it is fashionable or commercially attractive. If it does not meaningfully strengthen the formulation, it does not earn its place.”"
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Label: Inside the formulation",
+      "default": "Inside the formulation"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Ingredients",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,14 @@
+<section class="p-hero"><img class="mural" src="{{ 'mural-corner.webp' | asset_url }}" alt=""><div class="wrap">
+  <div class="crumbs"><a href="/">Home</a><span>/</span><span class="cur">{{ page.title | escape }}</span></div>
+  <h1>{{ page.title | escape }}</h1>{%- case page.handle -%}{%- when 'faqs' -%}{% render 'intro-faqs' %}{%- when 'shipping-policy' -%}{% render 'intro-shipping-policy' %}{%- when 'replacement-policy' -%}{% render 'intro-replacement-policy' %}{%- when 'cancellation-and-refund-policy' -%}{% render 'intro-cancellation-and-refund-policy' %}{%- when 'terms-and-conditions' -%}{% render 'intro-terms-and-conditions' %}{%- when 'privacy-policy' -%}{% render 'intro-privacy-policy' %}{%- endcase -%}
+</div></section>
+<section class="p-body"><div class="wrap p-grid">{% render 'help-side' %}<div class="content">
+{%- comment -%} Text typed into the page in Shopify admin replaces the approved copy that ships with the theme. {%- endcomment -%}
+{%- if page.content != blank -%}{{ page.content }}{%- else -%}{%- case page.handle -%}{%- when 'faqs' -%}{% render 'copy-faqs' %}{%- when 'shipping-policy' -%}{% render 'copy-shipping-policy' %}{%- when 'replacement-policy' -%}{% render 'copy-replacement-policy' %}{%- when 'cancellation-and-refund-policy' -%}{% render 'copy-cancellation-and-refund-policy' %}{%- when 'terms-and-conditions' -%}{% render 'copy-terms-and-conditions' %}{%- when 'privacy-policy' -%}{% render 'copy-privacy-policy' %}{%- endcase -%}{%- endif -%}
+</div></div></section>
+{% schema %}
+{
+  "name": "Help page",
+  "settings": []
+}
+{% endschema %}

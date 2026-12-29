@@ -1,0 +1,52 @@
+<section class="hurt" id="when">
+  <div class="hurt-head reveal"><span class="eyebrow">{{ section.settings.text_3 }}</span><h2>{{ section.settings.text_1 }}</h2><p>{{ section.settings.text_2 }}</p></div>
+  <div class="hurt-track" id="hurtTrack">
+    <div class="hurt-sticky">
+      <div class="hurt-visual" id="hurtVisual">
+        <div class="hurt-shade"></div>
+        <div class="hurt-emerge" id="hurtEmerge"><img src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 1600 }}{% else %}{{ 'product-oil-v2.webp' | asset_url }}{% endif %}" alt=""></div>
+        <div class="hurt-clock"><svg class="clockface" viewBox="0 0 200 200" aria-hidden="true"><circle class="cf-ring" cx="100" cy="100" r="90"/><g class="cf-ticks" id="cfTicks"></g><line class="cf-hour" id="cfHour" x1="100" y1="100" x2="100" y2="58"/><line class="cf-min" id="cfMin" x1="100" y1="100" x2="100" y2="34"/><circle class="cf-cap" cx="100" cy="100" r="4.5"/></svg></div>
+        <div class="hurt-progress" id="hurtDots"></div>
+      </div>
+      <div class="hurt-body" id="hurtBody"></div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product When",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Heading: Three moments it was made for.",
+      "default": "Three moments it was made for."
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Text: Scroll through the hours when th...",
+      "default": "Scroll through the hours when the Oil earns its place."
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Label: When to reach for it",
+      "default": "When to reach for it"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1",
+      "info": "Leave empty to use the image that ships with the design."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product When",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

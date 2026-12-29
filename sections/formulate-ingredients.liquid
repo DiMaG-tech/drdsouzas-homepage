@@ -1,0 +1,116 @@
+<section class="ingr" id="ingredients">
+  <div class="wrap">
+    <div class="i-head">
+      <div class="eyebrow reveal">{{ section.settings.text_6 }}</div>
+      <h2 class="reveal d1">{{ section.settings.text_1 }}</h2>
+      <p class="reveal d2">{{ section.settings.text_2 }}</p>
+      <span class="flag reveal d2">Shown for layout &middot; final list follows the approved formulation</span>
+    </div>
+    <div class="lab">
+      <div class="ring" id="ring" aria-label="Ingredients">
+        <svg class="links" viewBox="0 0 520 520" aria-hidden="true" id="links"></svg>
+        <div class="core"><img src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 1600 }}{% else %}{{ 'product-oil-v2.webp' | asset_url }}{% endif %}" alt="Pain Relief Oil"><span>Pain Relief Oil</span></div>
+      </div>
+      <div class="icard" id="icard" aria-live="polite">
+        <div class="ic-img" id="icImg"><img id="icPhoto" alt=""><span class="lens" id="lens" aria-hidden="true"></span><span class="lens-tip">Move to look closer</span></div>
+        <div class="ic-body ic-swap">
+          <div class="ic-name" id="icName"></div>
+          <div class="ic-bot" id="icBot"></div>
+          <dl>
+            <div><dt>Traditional context</dt><dd id="icCtx"></dd></div>
+            <div><dt>Role in the formulation</dt><dd id="icRole"></dd></div>
+          </dl>
+          <ul class="tests" id="tests"></ul>
+        </div>
+      </div>
+    </div>
+    <div class="icards-m" id="icardsM"></div>
+    <p class="earn-line reveal">{{ section.settings.text_3 }}</p>
+    <div class="balance">
+      <div class="bal-vis" id="balVis" aria-hidden="true">
+        <svg viewBox="0 0 420 220">
+          <line x1="210" y1="40" x2="210" y2="200" class="post"/>
+          <path d="M160 206h100" class="post"/>
+          <g id="beam" class="beam">
+            <line x1="70" y1="60" x2="350" y2="60" class="bar"/>
+            <circle cx="210" cy="60" r="7" class="pivot"/>
+            <g class="panL"><line x1="70" y1="60" x2="70" y2="110"/><path d="M30 110h80a40 18 0 0 1-80 0z"/></g>
+            <g class="panR"><line x1="350" y1="60" x2="350" y2="110"/><path d="M310 110h80a40 18 0 0 1-80 0z"/></g>
+            <g id="wL"><circle cx="55" cy="102" r="7"/><circle cx="72" cy="102" r="7"/><circle cx="89" cy="102" r="7"/></g>
+            <g id="wR"><circle cx="335" cy="102" r="7"/><circle cx="352" cy="102" r="7"/><circle cx="369" cy="102" r="7"/></g>
+            <g id="wX" class="extra"><circle cx="343" cy="89" r="7"/><circle cx="361" cy="89" r="7"/><circle cx="352" cy="76" r="7"/><circle cx="326" cy="89" r="7"/><circle cx="378" cy="89" r="7"/></g>
+          </g>
+        </svg>
+      </div>
+      <div class="bal-text">
+        <div class="eyebrow">{{ section.settings.text_7 }}</div>
+        <h3>{{ section.settings.text_4 }}</h3>
+        <p>{{ section.settings.text_5 }}</p>
+        <button type="button" class="btn btn-ghost" id="balBtn">Try adding more</button>
+        <p class="bal-msg" id="balMsg" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Formulate Ingredients",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Heading: Every ingredient has to earn its...",
+      "default": "Every ingredient has to earn its place."
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Text: Select an ingredient to see the ...",
+      "default": "Select an ingredient to see the four checks it must pass."
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Text: If it does not strengthen the fo...",
+      "default": "If it does not strengthen the formulation, it does not go in."
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Heading: More is not always better.",
+      "default": "More is not always better."
+    },
+    {
+      "type": "text",
+      "id": "text_5",
+      "label": "Text: We value balance and purpose ove...",
+      "default": "We value balance and purpose over long ingredient lists."
+    },
+    {
+      "type": "text",
+      "id": "text_6",
+      "label": "Label: Inside the formulation",
+      "default": "Inside the formulation"
+    },
+    {
+      "type": "text",
+      "id": "text_7",
+      "label": "Label: Balance over complexity",
+      "default": "Balance over complexity"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1: Pain Relief Oil",
+      "info": "Leave empty to use the image that ships with the design."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Formulate Ingredients",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

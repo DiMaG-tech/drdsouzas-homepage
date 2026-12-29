@@ -1,0 +1,51 @@
+<section class="journey" id="journey">
+  <img class="mural" src="{{ 'mural-corner.webp' | asset_url }}" alt="">
+  <div class="wrap journey-inner">
+    <div class="eyebrow reveal">{{ section.settings.text_3 }}</div>
+    <p class="q reveal d1">{{ section.settings.text_1 }}</p>
+    <p class="reveal d2">{{ section.settings.text_2 }}</p>
+    <div class="pair reveal d3">
+      <div>Treating pain may help you feel better today.</div>
+      <div>Treating its cause helps you move better tomorrow.</div>
+    </div>
+    <a class="btn btn-ghost reveal d3" href="https://www.ksachospitals.com/?utm_source=drdsouzas&amp;utm_medium=website&amp;utm_campaign=consult_referral" target="_blank" rel="noopener">{{ section.settings.text_4 }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Journey",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Text: “What is causing the pain?”",
+      "default": "“What is causing the pain?”"
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text: At Dr. D'Souza's, we believe the...",
+      "default": "At Dr. D'Souza's, we believe the best care doesn't end with easing discomfort. It begins by asking that simple but important question. While our Pain Therapy Collection is designed to support you through everyday aches and recovery, lasting recovery comes from understanding and addressing the underlying cause."
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Label: Because relief is only part of t...",
+      "default": "Because relief is only part of the journey"
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Button: Consult the KSAC Clinical Team",
+      "default": "Consult the KSAC Clinical Team"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Journey",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,119 @@
+{%- liquid
+  assign cv = product.selected_or_first_available_variant
+  assign buyable = false
+  if cv.available and cv.price > 0
+    assign buyable = true
+  endif
+  assign p_id = ''
+  assign p_tag = product.type
+  assign p_lead = product.metafields.custom.tagline.value
+  assign p_best = product.metafields.custom.best_suited_for.value
+  assign p_desc = product.description | strip_html | truncatewords: 45
+  case product.handle
+    when 'pain-relief-roll-on'
+      assign p_id = 'roll'
+      assign p_tag = 'Roll'
+      assign d_lead = 'Instant, targeted comfort for life on the move.'
+      assign d_desc = 'Designed for quick application whenever discomfort interrupts your day, our Roll-On is ideal for neck stiffness, shoulder tension, wrist strain and everyday muscular aches.'
+      assign d_best = 'Office professionals, frequent travellers, students, everyday muscle discomfort and on-the-go relief'
+    when 'pain-relief-oil'
+      assign p_id = 'oil'
+      assign p_tag = 'Massage'
+      assign d_lead = 'Traditional Ayurvedic massage for deeper comfort.'
+      assign d_desc = 'Created for massage, our Pain Relief Oil helps support daily care for tired muscles and joints while complementing your recovery routine.'
+      assign d_best = 'Joint discomfort, muscle stiffness, recovery after physical activity, daily self-massage and long-standing aches'
+    when 'pain-relief-balm'
+      assign p_id = 'balm'
+      assign p_tag = 'Balm'
+      assign d_lead = 'Focused comfort. No spill.'
+      assign d_desc = "A firm, travel-friendly balm for pinpoint application. Comfort exactly where you press it, nothing where you don't."
+      assign d_best = 'A specific joint, active days on your feet, pinpoint application, out and about'
+    when 'pain-relief-spray'
+      assign p_id = 'spray'
+      assign p_tag = 'Spray'
+      assign d_lead = 'Reach more. Rub less.'
+      assign d_desc = 'For broader or hard-to-reach areas. A light mist that covers more ground with none of the effort.'
+      assign d_best = 'Broad muscle areas, hard-to-reach areas, after exercise, at the gym'
+    when 'pain-relief-patch'
+      assign p_id = 'patch'
+      assign p_tag = 'Patch'
+      assign d_lead = 'Hands-free care that keeps up.'
+      assign d_desc = 'Apply, forget, carry on. Steady, low-effort comfort that stays with you through the day.'
+      assign d_best = 'Hands-free care, long days ahead, steady comfort through the day'
+  endcase
+  assign p_lead = p_lead | default: d_lead
+  assign p_best = p_best | default: d_best
+  assign p_desc = d_desc | default: p_desc
+-%}
+{%- capture p_thumb -%}{%- if product.featured_image -%}{{ product.featured_image | image_url: width: 300 }}{%- else -%}{%- case p_id -%}{%- when 'roll' -%}{{ 'product-rollon-v2.webp' | asset_url }}{%- when 'oil' -%}{{ 'product-oil-v2.webp' | asset_url }}{%- when 'balm' -%}{{ 'product-balm-v2.webp' | asset_url }}{%- when 'spray' -%}{{ 'product-spray-v2.webp' | asset_url }}{%- when 'patch' -%}{{ 'product-patch-v2.webp' | asset_url }}{%- endcase -%}{%- endif -%}{%- endcapture -%}
+<script>
+  DDS.current = {{ p_id | json }};
+  {% if product.media.size > 0 %}DDS.gallery = [{% for m in product.media %}{ src: {{ m.preview_image | image_url: width: 1400 | json }}, alt: {{ m.alt | default: product.title | json }}, label: '' }{% unless forloop.last %},{% endunless %}{% endfor %}];
+  {% elsif p_id != 'oil' %}DDS.gallery = [{ src: {{ p_thumb | json }}, alt: {{ product.title | json }}, label: 'Reference render' }];{% endif %}
+</script>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+<section class="pdp-hero" id="top">
+  <img class="mural-corner" src="{{ 'mural-corner.webp' | asset_url }}" alt="">
+  <div class="halo"></div>
+  <div class="wrap">
+    <div class="crumbs"><a href="/#shop">Shop</a><span>/</span><a href="/collections/pain-therapy">Pain Therapy</a><span>/</span><span class="cur">{{ product.title | escape }}</span></div>
+    <div class="pdp-grid">
+      <div class="m-title"><div class="tagrow">{% if p_tag != blank %}<span class="seg-tag">{{ p_tag }}</span>{% endif %}<a class="coll" href="/collections/pain-therapy">Pain Therapy Collection</a></div><div class="h1">{{ product.title | escape }}</div></div>
+      <div class="gallery">
+        <div class="g-main" id="gMain"></div>
+        <div class="g-thumbs" id="gThumbs"></div>
+      </div>
+      <div class="buy">
+        <div class="tagrow">{% if p_tag != blank %}<span class="seg-tag">{{ p_tag }}</span>{% endif %}<a class="coll" href="/collections/pain-therapy">Pain Therapy Collection</a></div>
+        <h1>{{ product.title | escape }}</h1>
+        {% if p_lead != blank %}<div class="lead">{{ p_lead }}</div>{% endif %}
+        <p class="desc">{{ p_desc }}</p>
+        <div class="pricebox">
+          <div class="price"><span id="pPrice">{% if cv.price > 0 %}{{ cv.price | money }}{% else %}Price on confirmation{% endif %}</span>{% if cv.compare_at_price > cv.price %} <s class="was">{{ cv.compare_at_price | money }}</s>{% endif %}<small>Inclusive of all taxes</small></div>
+          <div>
+            <div class="opt-label">Net quantity</div>
+            {% if product.has_only_default_variant %}<span class="size-chip">{{ product.metafields.custom.net_quantity.value | default: 'To be confirmed' }}</span>{% else %}{% for v in product.variants %}<button type="button" class="size-chip{% if v == cv %} on{% endif %}" aria-pressed="{% if v == cv %}true{% else %}false{% endif %}" data-variant="{{ v.id }}" data-available="{% if v.available and v.price > 0 %}true{% else %}false{% endif %}" data-price="{{ v.price | money | strip_html | escape }}">{{ v.title | escape }}</button>{% endfor %}{% endif %}
+          </div>
+        </div>
+        {% form 'product', product, id: 'pForm', class: 'pform' %}<input type="hidden" name="id" id="pVariant" value="{{ cv.id }}"><input type="hidden" name="quantity" id="pQty" value="1"><div class="buyrow" id="heroBuy"><div class="qty"><button type="button" id="qMinus" aria-label="Decrease">&minus;</button><output id="qVal">1</output><button type="button" id="qPlus" aria-label="Increase">+</button></div><button type="submit" class="btn btn-amber js-add" data-variant="{{ cv.id }}" data-n="{{ product.title | escape }}"{% unless buyable %} disabled{% endunless %}>{% if buyable %}Add to Bag{% elsif cv.price > 0 %}Sold out{% else %}Coming soon{% endif %}</button></div>{% endform %}
+        <a href="#compare" class="compare-link">Not sure this format is right for you? <b>Compare formats</b></a>
+        <div class="mini-trust">
+          <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Since 1998</div>
+          <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Doctor-formulated</div>
+          <div><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>AYUSH GMP-certified facility</div>
+          <div><svg viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Made in India</div>
+        </div>
+        <p class="ship-note">Ships within India. Free shipping on orders of &#8377;500 and above, flat &#8377;50 below that. Your delivery estimate is shown at checkout.</p>
+        <div class="hacc" id="hacc"><div class="hacc-item"><button type="button" id="haccDescBtn" aria-expanded="false" aria-controls="haccDesc">Description<span class="pm" aria-hidden="true"></span></button><div class="hacc-body" id="haccDesc" role="region" aria-labelledby="haccDescBtn"><div><div class="hacc-in">{% if product.description != blank %}{{ product.description }}{% else %}<p>{{ p_desc }}</p>{% endif %}
+              <dl><dt>Best suited for</dt><dd>{{ p_best }}</dd><dt>Net quantity</dt><dd>{% if product.has_only_default_variant %}{{ product.metafields.custom.net_quantity.value | default: 'To be confirmed' }}{% else %}{{ product.variants | map: 'title' | join: ', ' }}{% endif %}</dd></dl></div></div></div></div>
+          {% if product.metafields.custom.how_to_use != blank %}<div class="hacc-item"><button type="button" id="haccUseBtn" aria-expanded="false" aria-controls="haccUse">How to use<span class="pm" aria-hidden="true"></span></button><div class="hacc-body" id="haccUse" role="region" aria-labelledby="haccUseBtn"><div><div class="hacc-in">{{ product.metafields.custom.how_to_use | metafield_tag }}</div></div></div></div>{% elsif p_id == 'oil' %}<div class="hacc-item"><button type="button" id="haccUseBtn" aria-expanded="false" aria-controls="haccUse">How to use<span class="pm" aria-hidden="true"></span></button><div class="hacc-body" id="haccUse" role="region" aria-labelledby="haccUseBtn"><div><div class="hacc-in"><ol>
+                <li><span><b>Warm.</b> Pour a little into your palm and rub your hands together to warm it.</span></li>
+                <li><span><b>Apply.</b> Spread it over the area that needs care.</span></li>
+                <li><span><b>Massage.</b> Work it in with slow, steady strokes. Take your time.</span></li>
+                <li><span><b>Rest.</b> Let it settle. Give the ritual a few quiet minutes.</span></li>
+              </ol>
+              <span class="flag">Draft &middot; final directions follow the approved label</span><br>
+              <a href="#howto" class="tlink">See the full ritual &darr;</a></div></div></div></div>{% endif %}
+          {% if product.metafields.custom.ingredients != blank %}<div class="hacc-item"><button type="button" id="haccIngredientsBtn" aria-expanded="false" aria-controls="haccIngredients">Ingredients<span class="pm" aria-hidden="true"></span></button><div class="hacc-body" id="haccIngredients" role="region" aria-labelledby="haccIngredientsBtn"><div><div class="hacc-in">{{ product.metafields.custom.ingredients | metafield_tag }}</div></div></div></div>{% endif %}
+          {% if product.metafields.custom.cautions != blank %}<div class="hacc-item"><button type="button" id="haccCautionsBtn" aria-expanded="false" aria-controls="haccCautions">Cautions<span class="pm" aria-hidden="true"></span></button><div class="hacc-body" id="haccCautions" role="region" aria-labelledby="haccCautionsBtn"><div><div class="hacc-in">{{ product.metafields.custom.cautions | metafield_tag }}</div></div></div></div>{% endif %}
+          {% if product.metafields.custom.shelf_life != blank %}<div class="hacc-item"><button type="button" id="haccShelflifeBtn" aria-expanded="false" aria-controls="haccShelflife">Shelf life<span class="pm" aria-hidden="true"></span></button><div class="hacc-body" id="haccShelflife" role="region" aria-labelledby="haccShelflifeBtn"><div><div class="hacc-in">{{ product.metafields.custom.shelf_life | metafield_tag }}</div></div></div></div>{% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- 12b STICKY PURCHASE -->
+<div class="sticky-buy" id="stickyBuy" aria-hidden="true">
+  <div class="wrap">
+    <div class="sb-thumb"><img src="{{ p_thumb }}" alt=""></div>
+    <div class="sb-info"><b>{% if p_tag != blank %}<span class="sb-tag">{{ p_tag }}</span>{% endif %}{{ product.title | escape }}</b><span id="sbPrice">{% if cv.price > 0 %}{{ cv.price | money }}{% else %}Price on confirmation{% endif %}</span></div>
+    <button type="button" class="btn btn-amber js-add" data-variant="{{ cv.id }}" data-n="{{ product.title | escape }}"{% unless buyable %} disabled{% endunless %}>{% if buyable %}Add to Bag{% elsif cv.price > 0 %}Sold out{% else %}Coming soon{% endif %}</button>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Product details",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,72 @@
+<section class="advice" id="advice">
+  <div class="wrap advice-grid">
+    <div>
+      <div class="eyebrow reveal">{{ section.settings.text_6 }}</div>
+      <h2 class="reveal d1">{{ section.settings.text_1 }}</h2>
+      <p class="lede reveal d2">{{ section.settings.text_2 }}</p>
+      <p class="lede reveal d2">{{ section.settings.text_3 }}</p>
+    </div>
+    <div class="advice-card reveal d1">
+      <h3>{{ section.settings.text_4 }}</h3>
+      <div class="if">If your pain</div>
+      <ul>
+        <li>Persists despite rest or self-care</li>
+        <li>Frequently returns</li>
+        <li>Is severe or progressively worsening</li>
+        <li>Limits your movement or daily activities</li>
+        <li>Is accompanied by swelling, numbness or other concerning symptoms</li>
+      </ul>
+      <p class="close">{{ section.settings.text_5 }}</p><div class="disc5"><b>Product support</b>Every Dr. D'Souza's formulation has been developed with utmost care, drawing from the clinical experience behind the brand. Individual responses may vary, and our products are not a substitute for individual medical diagnosis, treatment or emergency medical care. If a concern persists, worsens or does not respond as expected, it may require personalised clinical attention. Our support team can assist in directing you appropriately.</div><a class="wa-link" href="https://wa.me/{{ settings.whatsapp }}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-3.9A8.3 8.3 0 1 1 8.4 19z"/></svg>Chat with us on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Advice",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Heading: Relieving pain is important. Und...",
+      "default": "Relieving pain is important. <em>Understanding why it exists is even more important.</em>"
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text: At Dr. D'Souza's, we believe tha...",
+      "default": "At Dr. D'Souza's, we believe that pain should never simply be ignored, or merely silenced. While our products are thoughtfully formulated to help provide comfort and support, persistent or recurring pain deserves careful attention."
+    },
+    {
+      "type": "textarea",
+      "id": "text_3",
+      "label": "Text: Musculoskeletal discomfort can s...",
+      "default": "Musculoskeletal discomfort can sometimes be a sign of an underlying condition that requires proper evaluation and treatment. That philosophy has shaped the way we care for patients, and it continues to guide every product we create."
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Heading: When should you seek medical adv...",
+      "default": "When should you seek medical advice?"
+    },
+    {
+      "type": "textarea",
+      "id": "text_5",
+      "label": "Text: We encourage you to consult a qu...",
+      "default": "We encourage you to consult a qualified healthcare professional. Our products are designed to support everyday comfort and recovery, but they are not intended to replace professional medical assessment when it is needed."
+    },
+    {
+      "type": "text",
+      "id": "text_6",
+      "label": "Label: Our philosophy towards pain",
+      "default": "Our philosophy towards pain"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Advice",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

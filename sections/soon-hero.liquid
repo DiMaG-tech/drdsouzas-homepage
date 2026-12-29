@@ -1,0 +1,46 @@
+<section class="hero">
+  <img class="hero-img" src="{{ 'hero-bg.webp' | asset_url }}" alt="">
+  <div class="hero-shade"></div>
+  <img class="mural-corner" src="{{ 'mural-corner.webp' | asset_url }}" alt="">
+  <div class="halo"></div>
+  <div class="hero-inner">
+    <img class="hero-logo reveal" src="{{ 'logo.webp' | asset_url }}" alt="Dr. D'Souza's">
+    <div class="soon-pill eyebrow reveal d1"><i></i>Coming soon</div>
+    <h1 class="reveal d1">{{ section.settings.text_1 }}</h1>
+    <p class="sub reveal d2">{{ section.settings.text_2 }}</p>
+    <div class="cta-row reveal d3"><a href="#story" class="btn btn-amber">{{ section.settings.text_3 }}</a></div>
+  </div>
+  <div class="scrollcue">Scroll<i></i></div>
+</section>
+
+{% schema %}
+{
+  "name": "Coming soon Hero",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Heading: Ayurveda, refined through practi...",
+      "default": "Ayurveda, refined through practice.<br><em>Coming home soon.</em>"
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Text: Decades of clinical experience. ...",
+      "default": "Decades of clinical experience. A new way to experience Ayurveda."
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Button: Get Ready for What's Next",
+      "default": "Get Ready for What's Next"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Coming soon Hero",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,94 @@
+<section class="howto" id="howto">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="eyebrow">{{ section.settings.text_10 }}</div>
+      <h2>{{ section.settings.text_1 }}</h2>
+      <span class="flag">Draft &middot; final directions follow the approved label</span>
+    </div>
+    <div class="steps reveal" id="steps">
+      <div class="steps-line"><i></i></div>
+      <div class="step"><div class="n">01</div><div><h3>{{ section.settings.text_2 }}</h3><p>{{ section.settings.text_3 }}</p></div></div>
+      <div class="step"><div class="n">02</div><div><h3>{{ section.settings.text_4 }}</h3><p>{{ section.settings.text_5 }}</p></div></div>
+      <div class="step"><div class="n">03</div><div><h3>{{ section.settings.text_6 }}</h3><p>{{ section.settings.text_7 }}</p></div></div>
+      <div class="step"><div class="n">04</div><div><h3>{{ section.settings.text_8 }}</h3><p>{{ section.settings.text_9 }}</p></div></div>
+    </div>
+    <div class="howto-note reveal">
+      <svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M12 8v5M12 16h.01"/></svg>
+      <span>Usage directions, frequency and cautions will be published here exactly as approved on the product label.</span>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Product Howto",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Heading: A ritual in four steps.",
+      "default": "A ritual in four steps."
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Heading: Warm",
+      "default": "Warm"
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Text: Pour a little into your palm and...",
+      "default": "Pour a little into your palm and rub your hands together to warm it."
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Heading: Apply",
+      "default": "Apply"
+    },
+    {
+      "type": "text",
+      "id": "text_5",
+      "label": "Text: Spread it over the area that nee...",
+      "default": "Spread it over the area that needs care."
+    },
+    {
+      "type": "text",
+      "id": "text_6",
+      "label": "Heading: Massage",
+      "default": "Massage"
+    },
+    {
+      "type": "text",
+      "id": "text_7",
+      "label": "Text: Work it in with slow, steady str...",
+      "default": "Work it in with slow, steady strokes. Take your time."
+    },
+    {
+      "type": "text",
+      "id": "text_8",
+      "label": "Heading: Rest",
+      "default": "Rest"
+    },
+    {
+      "type": "text",
+      "id": "text_9",
+      "label": "Text: Let it settle. Give the ritual a...",
+      "default": "Let it settle. Give the ritual a few quiet minutes."
+    },
+    {
+      "type": "text",
+      "id": "text_10",
+      "label": "Label: How to use",
+      "default": "How to use"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Howto",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

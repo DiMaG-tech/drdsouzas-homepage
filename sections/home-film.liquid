@@ -1,0 +1,26 @@
+<section class="film">
+  <video class="film-video" autoplay muted loop playsinline poster="{{ 'home-film-poster-21.jpg' | asset_url }}">
+    <source src="{{ 'massage-film-lite.mp4' | asset_url }}" type="video/mp4">
+  </video>
+  <div class="film-cta"><a href="/products/pain-relief-oil" class="btn btn-amber">{{ section.settings.text_1 }}</a></div>
+</section>
+
+{% schema %}
+{
+  "name": "Home Film",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Button: Shop Pain Relief Oil",
+      "default": "Shop Pain Relief Oil"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Film",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

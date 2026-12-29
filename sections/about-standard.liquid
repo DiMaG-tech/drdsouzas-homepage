@@ -1,0 +1,47 @@
+<section class="standard" id="standard">
+  <div class="wrap s-inner">
+    <div class="s-not">
+      <p class="reveal">We do not formulate to follow <mark>trends.</mark></p>
+      <p class="reveal d1">We do not innovate for <mark>novelty.</mark></p>
+      <p class="reveal d2">We do not make claims because they are <mark>persuasive.</mark></p>
+    </div>
+    <div class="s-ask">
+      <div class="pre reveal">Everything we create must answer a far more demanding question</div>
+      <h2 class="reveal d1">{{ section.settings.text_1 }}</h2>
+    </div>
+    <div class="s-loop">
+      <div class="lbl reveal">If the answer is uncertain,</div>
+      <div class="s-step reveal"><i>We continue</i><b>questioning.</b></div>
+      <div class="s-step reveal d1"><i>We continue</i><b>learning.</b></div>
+      <div class="s-step reveal d2"><i>We continue</i><b>refining.</b></div>
+      <div class="s-step last reveal d3"><i>Or we simply</i><b>choose not to make it.</b></div>
+    </div>
+    <p class="s-resp reveal">{{ section.settings.text_2 }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "About Standard",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Heading: Does this deserve to carry the n...",
+      "default": "Does this deserve to carry the name <b>Dr. D'Souza's?</b>"
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text: Because our name is not our grea...",
+      "default": "<span>Because our name is not our greatest asset.</span><span>It is our greatest responsibility.</span>"
+    }
+  ],
+  "presets": [
+    {
+      "name": "About Standard",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

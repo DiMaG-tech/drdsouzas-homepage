@@ -1,0 +1,39 @@
+<section class="certband" id="certifications">
+  <div class="wrap">
+    <div class="cb-head"><div class="eyebrow reveal">{{ section.settings.text_3 }}</div><p class="reveal d1">{{ section.settings.text_1 }}</p></div>
+    <div class="certs" id="certs"></div>
+    <p class="c-note reveal">{{ section.settings.text_2 }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Formulate Certifications",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Text: These certifications are held by...",
+      "default": "These certifications are held by our manufacturing partner's facility, not by Dr. D'Souza's."
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Text: Official certificate marks will ...",
+      "default": "Official certificate marks will be displayed once verified."
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Label: Manufactured to standard",
+      "default": "Manufactured to standard"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Formulate Certifications",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

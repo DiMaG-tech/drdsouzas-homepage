@@ -1,0 +1,57 @@
+<section class="range" id="range">
+  <div class="wrap">
+    <div class="range-head reveal">
+      <div class="eyebrow">{{ section.settings.text_3 }}</div>
+      <h2>{{ section.settings.text_1 }}</h2>
+      <p>{{ section.settings.text_2 }}</p>
+    </div>
+    <div class="range-banner reveal d1">
+      <img src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 1600 }}{% else %}{{ 'range-collection.webp' | asset_url }}{% endif %}" width="1000" height="916" alt="The Dr. D'Souza's Pain Relief range: Patch, Roll-On, Oil, Balm and Spray">
+    </div>
+    <div class="range-names reveal d2">
+      <span>Roll&#8209;On</span>
+      <span>Oil</span>
+      <span>Balm</span>
+      <span>Spray</span>
+      <span>Patch</span>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Coming soon Range",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Heading: Something thoughtful is on its w...",
+      "default": "Something thoughtful is on its way."
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text: We're getting ready to introduce...",
+      "default": "We're getting ready to introduce a new range of Ayurvedic therapies designed around your everyday needs."
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Label: Coming soon",
+      "default": "Coming soon"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1: The Dr. D'Souza's Pain Relief range: Pat",
+      "info": "Leave empty to use the image that ships with the design."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Coming soon Range",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

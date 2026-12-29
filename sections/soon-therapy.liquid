@@ -1,0 +1,45 @@
+<section class="therapy" id="therapy">
+  <div class="wrap">
+    <div class="therapy-head reveal">
+      <div class="eyebrow">{{ section.settings.text_2 }}</div>
+      <h2>{{ section.settings.text_1 }}</h2>
+    </div>
+    <div class="selector reveal d1" id="selector" role="tablist" aria-label="Therapy formats"></div>
+    <div class="therapy-body">
+      <div class="therapy-visual reveal" id="therapyVisual"><span class="badge">Coming soon</span></div>
+      <div class="therapy-info reveal d1" id="therapyInfo">
+        <div class="step-tag swap" id="tStep">ROLL</div>
+        <h3 class="swap" id="tName">Pain Relief Roll&#8209;On</h3>
+        <div class="lead swap" id="tLead">Quick. Precise. Made to move.</div>
+        <p class="desc swap" id="tDesc">Targeted relief you can carry in a pocket. Glide it exactly where it is needed and get back to your day.</p>
+        <span class="btn btn-soon" aria-disabled="true"><i></i>Coming soon</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Coming soon Therapy",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Heading: Every pain is different. So is e...",
+      "default": "Every pain is different.<br>So is every therapy."
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Label: Five formats. One system of care...",
+      "default": "Five formats. One system of care."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Coming soon Therapy",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

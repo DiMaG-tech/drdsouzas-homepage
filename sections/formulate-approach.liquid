@@ -1,0 +1,93 @@
+<section class="approach" id="approach">
+  <div class="wrap">
+    <div class="a-head">
+      <div class="eyebrow reveal">{{ section.settings.text_8 }}</div>
+      <h2 class="reveal d1">{{ section.settings.text_1 }}</h2>
+    </div>
+    <div class="a-grid">
+      <article class="a-card reveal"><div class="a-img"><img src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 1600 }}{% else %}{{ 'massage-2.webp' | asset_url }}{% endif %}" alt="" loading="lazy"><span class="shot">Reference visual</span></div><i>01</i><h3>{{ section.settings.text_2 }}</h3><p>{{ section.settings.text_3 }}</p></article>
+      <article class="a-card reveal d1"><div class="a-img"><img src="{% if section.settings.image_2 != blank %}{{ section.settings.image_2 | image_url: width: 1600 }}{% else %}{{ 'journal-2.webp' | asset_url }}{% endif %}" alt="" loading="lazy"><span class="shot">Reference visual</span></div><i>02</i><h3>{{ section.settings.text_4 }}</h3><p>{{ section.settings.text_5 }}</p></article>
+      <article class="a-card reveal d2"><div class="a-img"><img src="{% if section.settings.image_3 != blank %}{{ section.settings.image_3 | image_url: width: 1600 }}{% else %}{{ 'massage-1.webp' | asset_url }}{% endif %}" alt="" loading="lazy"><span class="shot">Reference visual</span></div><i>03</i><h3>{{ section.settings.text_6 }}</h3><p>{{ section.settings.text_7 }}</p></article>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Formulate Approach",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Heading: It begins in the consultation ro...",
+      "default": "It begins in the consultation room, not the laboratory."
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Heading: Observe",
+      "default": "Observe"
+    },
+    {
+      "type": "textarea",
+      "id": "text_3",
+      "label": "Text: Years of consultations show us p...",
+      "default": "Years of consultations show us patterns: which conditions recur and how patients respond to treatment."
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Heading: Ground",
+      "default": "Ground"
+    },
+    {
+      "type": "textarea",
+      "id": "text_5",
+      "label": "Text: Classical Ayurvedic texts are ou...",
+      "default": "Classical Ayurvedic texts are our foundation, interpreted with clinical judgement rather than copied."
+    },
+    {
+      "type": "text",
+      "id": "text_6",
+      "label": "Heading: Refine",
+      "default": "Refine"
+    },
+    {
+      "type": "textarea",
+      "id": "text_7",
+      "label": "Text: We formulate only when we can ma...",
+      "default": "We formulate only when we can make something more effective and practical for daily life, without compromising Ayurvedic principles."
+    },
+    {
+      "type": "text",
+      "id": "text_8",
+      "label": "Label: Our approach",
+      "default": "Our approach"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1",
+      "info": "Leave empty to use the image that ships with the design."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "Image 2",
+      "info": "Leave empty to use the image that ships with the design."
+    },
+    {
+      "type": "image_picker",
+      "id": "image_3",
+      "label": "Image 3",
+      "info": "Leave empty to use the image that ships with the design."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Formulate Approach",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

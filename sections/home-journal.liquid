@@ -1,0 +1,38 @@
+<section class="journal" id="journal">
+  <div class="wrap">
+    <div class="journal-head reveal">
+      <div>
+        <div class="eyebrow">{{ section.settings.text_2 }}</div>
+        <h2>{{ section.settings.text_1 }}</h2>
+      </div>
+      <a href="{% if blogs['journal'].articles_count > 0 %}{{ blogs['journal'].url }}{% else %}#journal{% endif %}" class="btn btn-dark">Read the Journal</a>
+    </div>
+    <div class="jgrid" id="journalGrid"></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home Journal",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Heading: Reading between the aches.",
+      "default": "Reading between the aches."
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Label: The Dr. D'Souza's Journal",
+      "default": "The Dr. D'Souza's Journal"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Journal",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

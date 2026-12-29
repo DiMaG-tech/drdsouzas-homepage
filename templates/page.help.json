@@ -1,0 +1,14 @@
+{
+  "sections": {
+    "main_help_page": {
+      "type": "main-help-page"
+    },
+    "help_band": {
+      "type": "help-band"
+    }
+  },
+  "order": [
+    "main_help_page",
+    "help_band"
+  ]
+}

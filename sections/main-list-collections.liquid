@@ -1,0 +1,13 @@
+<section class="p-hero"><img class="mural" src="{{ 'mural-corner.webp' | asset_url }}" alt=""><div class="wrap">
+  <div class="crumbs"><a href="/">Home</a><span>/</span><span class="cur">Collections</span></div>
+  <h1>Collections</h1>
+</div></section>
+<section class="p-body"><div class="wrap"><div class="solo">
+<div class="pgrid">{% for c in collections %}<a class="item" href="{{ c.url }}"><div class="bd"><h2>{{ c.title | escape }}</h2></div></a>{% endfor %}</div>
+</div></div></section>
+{% schema %}
+{
+  "name": "All collections",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,62 @@
+{
+  "sections": {
+    "product_main": {
+      "type": "product-main"
+    },
+    "product_format": {
+      "type": "product-format"
+    },
+    "product_moments": {
+      "type": "product-moments"
+    },
+    "product_howto": {
+      "type": "product-howto"
+    },
+    "product_film": {
+      "type": "product-film"
+    },
+    "product_ingredients": {
+      "type": "product-ingredients"
+    },
+    "product_why": {
+      "type": "product-why"
+    },
+    "product_fits": {
+      "type": "product-fits"
+    },
+    "product_compare": {
+      "type": "product-compare"
+    },
+    "product_advice": {
+      "type": "product-advice"
+    },
+    "product_faq": {
+      "type": "product-faq"
+    },
+    "product_reviews": {
+      "type": "product-reviews"
+    },
+    "product_journal": {
+      "type": "product-journal"
+    },
+    "product_consult": {
+      "type": "product-consult"
+    }
+  },
+  "order": [
+    "product_main",
+    "product_format",
+    "product_moments",
+    "product_howto",
+    "product_film",
+    "product_ingredients",
+    "product_why",
+    "product_fits",
+    "product_compare",
+    "product_advice",
+    "product_faq",
+    "product_reviews",
+    "product_journal",
+    "product_consult"
+  ]
+}

@@ -1,0 +1,56 @@
+<section class="story" id="story">
+  <div class="wrap story-grid">
+    <div class="story-visual reveal"><img src="{% if section.settings.image_1 != blank %}{{ section.settings.image_1 | image_url: width: 1600 }}{% else %}{{ 'massage-2.webp' | asset_url }}{% endif %}" alt="Ayurvedic shoulder massage" loading="lazy"><span class="shot">Reference visual</span></div>
+    <div>
+      <div class="eyebrow reveal">{{ section.settings.text_4 }}</div>
+      <p class="lead reveal d1">{{ section.settings.text_1 }}</p>
+      <div class="stack reveal d2"><span>Work continues.</span><span>Families need us.</span><span>Responsibilities remain.</span></div>
+      <p class="body reveal d2">{{ section.settings.text_2 }}</p>
+      <p class="body reveal d3">{{ section.settings.text_3 }}</p>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collection Story",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text_1",
+      "label": "Text: At Dr. D'Souza's, this belief ha...",
+      "default": "At Dr. D'Souza's, this belief has guided our approach to patient care for decades."
+    },
+    {
+      "type": "textarea",
+      "id": "text_2",
+      "label": "Text: While lasting recovery begins wi...",
+      "default": "While lasting recovery begins with understanding and treating the underlying cause, we also recognise that everyday life cannot always wait. During that time, people deserve products that help them move more comfortably and recover more confidently."
+    },
+    {
+      "type": "textarea",
+      "id": "text_3",
+      "label": "Text: The Dr. D'Souza's Pain Therapy C...",
+      "default": "The Dr. D'Souza's Pain Therapy Collection has been thoughtfully created to support everyday pain management through carefully formulated Ayurvedic therapies inspired by years of clinical experience. Our goal is not simply to mask discomfort, but to provide meaningful support while encouraging a more complete approach to long-term musculoskeletal health."
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Label: Why this collection exists",
+      "default": "Why this collection exists"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_1",
+      "label": "Image 1: Ayurvedic shoulder massage",
+      "info": "Leave empty to use the image that ships with the design."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Collection Story",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}

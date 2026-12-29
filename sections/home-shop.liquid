@@ -1,0 +1,50 @@
+<section class="shop" id="shop">
+  <div class="wrap">
+    <div class="shop-head reveal">
+      <div class="eyebrow">{{ section.settings.text_3 }}</div>
+      <h2>{{ section.settings.text_1 }}</h2>
+      <p>{{ section.settings.text_2 }}</p>
+    </div>
+    <div class="range-banner reveal d1"><div class="range-row" id="rangeRow"></div></div>
+    <div class="grid" id="shopGrid"></div>
+    <div class="sec-cta-wrap reveal"><a href="/collections/pain-therapy" class="btn btn-dark">{{ section.settings.text_4 }}</a></div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Home Shop",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text_1",
+      "label": "Heading: Bring Ayurveda home.",
+      "default": "Bring Ayurveda home."
+    },
+    {
+      "type": "text",
+      "id": "text_2",
+      "label": "Text: Five formats. One system of care...",
+      "default": "Five formats. One system of care."
+    },
+    {
+      "type": "text",
+      "id": "text_3",
+      "label": "Label: Shop the range",
+      "default": "Shop the range"
+    },
+    {
+      "type": "text",
+      "id": "text_4",
+      "label": "Button: View All Pain Therapy",
+      "default": "View All Pain Therapy"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Home Shop",
+      "category": "Dr. D'Souza's"
+    }
+  ]
+}
+{% endschema %}
