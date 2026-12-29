@@ -97,13 +97,15 @@ section{position:relative}
 .range-head .eyebrow{color:var(--clay)}
 .range-head h2{font-family:var(--font-serif);font-weight:300;font-size:clamp(28px,4.4vw,54px);line-height:1.1;margin:16px 0 14px}
 .range-head p{color:var(--muted);font-size:17px}
-.range-banner{position:relative;border-radius:22px;overflow:hidden;box-shadow:0 44px 84px -30px rgba(39,22,17,.45);max-width:1160px;margin:0 auto}
-.range-banner img{width:100%;height:auto}
-.range-banner .badge{position:absolute;top:22px;left:22px;display:inline-flex;align-items:center;gap:10px;background:rgba(39,22,17,.86);color:var(--bone);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;padding:10px 16px;border-radius:30px}
+.range-banner{position:relative;max-width:640px;margin:0 auto}
+.range-banner::before{content:"";position:absolute;left:50%;top:48%;width:92%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(224,145,47,.20),rgba(224,145,47,.06) 45%,transparent 68%);pointer-events:none}
+.range-banner::after{content:"";position:absolute;left:12%;right:12%;bottom:2%;height:46px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(39,22,17,.28),transparent 70%);filter:blur(6px);z-index:0}
+.range-banner img{position:relative;z-index:1;width:100%;height:auto;filter:drop-shadow(0 26px 30px rgba(39,22,17,.22))}
+.range-banner .badge{position:absolute;top:0;left:50%;transform:translateX(-50%);z-index:2;display:inline-flex;align-items:center;gap:10px;background:rgba(39,22,17,.88);color:var(--bone);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;padding:10px 16px;border-radius:30px;white-space:nowrap}
 .range-banner .badge i{width:7px;height:7px;border-radius:50%;background:var(--amber);animation:pulse 2s infinite}
-.range-names{display:flex;justify-content:center;flex-wrap:wrap;gap:12px 34px;margin-top:40px}
-.range-names span{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--choc)}
-.range-names span b{color:var(--clay);font-weight:700;margin-right:8px}
+.range-names{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 0;margin-top:34px}
+.range-names span{font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--choc);padding:0 18px;position:relative}
+.range-names span+span::before{content:"";position:absolute;left:-3px;top:50%;width:5px;height:5px;border-radius:50%;background:var(--amber);transform:translateY(-50%)}
 
 /* ============ FOOTER ============ */
 footer{background:var(--choc);color:var(--bone);padding:110px 0 40px;text-align:center;position:relative;overflow:hidden}
@@ -180,10 +182,10 @@ footer .wrap{position:relative;z-index:1}
   .therapy-visual{max-width:340px}
   .seg{padding:11px 16px;font-size:11px}
   .range{padding:80px 0 90px}
-  .range-banner{border-radius:16px}
-  .range-banner .badge{top:auto;bottom:10px;left:50%;transform:translateX(-50%);font-size:9.5px;padding:6px 11px;white-space:nowrap}
-  .range-names{gap:10px 20px}
-  .range-names span{font-size:10.5px}
+  .range-banner{max-width:420px}
+  .range-banner .badge{font-size:9.5px;padding:7px 12px}
+  .range-names{gap:10px 0}
+  .range-names span{font-size:10.5px;padding:0 12px}
   footer{padding:80px 0 34px}
   .intro{padding:80px 0 76px}
   .intro .triad{flex-direction:column;gap:12px}
@@ -265,15 +267,14 @@ footer .wrap{position:relative;z-index:1}
       <p>We're getting ready to introduce a new range of Ayurvedic therapies designed around your everyday needs.</p>
     </div>
     <div class="range-banner reveal d1">
-      <img src="assets/range-collection.webp" width="1800" height="900" alt="The Dr. D'Souza's Pain Relief range: Balm, Spray, Oil, Roll-On and Patch">
-      <span class="badge"><i></i>Coming soon</span>
+      <img src="assets/range-collection.webp" width="1000" height="916" alt="The Dr. D'Souza's Pain Relief range: Patch, Roll-On, Oil, Balm and Spray">
     </div>
     <div class="range-names reveal d2">
-      <span><b>ROLL</b>Roll&#8209;On</span>
-      <span><b>MASSAGE</b>Oil</span>
-      <span><b>APPLY</b>Balm</span>
-      <span><b>SPRAY</b>Spray</span>
-      <span><b>STAY</b>Patch</span>
+      <span>Roll&#8209;On</span>
+      <span>Oil</span>
+      <span>Balm</span>
+      <span>Spray</span>
+      <span>Patch</span>
     </div>
   </div>
 </section>

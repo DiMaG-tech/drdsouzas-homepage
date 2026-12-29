@@ -6,4 +6,4 @@ Standalone announcement page, kept separate from the full website pages.
 - Images: `_deploy_flat/assets/`
 - The branch preview root (`/`) opens `/coming-soon.html`.
 
-Source: Website_Prototype/Coming_Soon/V3 (2026-12-28).
+Source: Website_Prototype/Coming_Soon/V4 (2026-12-29).
