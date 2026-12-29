@@ -5,7 +5,7 @@
         <div class="eyebrow">{{ section.settings.text_2 }}</div>
         <h2>{{ section.settings.text_1 }}</h2>
       </div>
-      <a href="{% if blogs['journal'].articles_count > 0 %}{{ blogs['journal'].url }}{% else %}#journal{% endif %}" class="btn btn-dark">Read the Journal</a>
+      <a href="{% if blogs['journal'].handle == 'journal' %}{{ blogs['journal'].url }}{% else %}#journal{% endif %}" class="btn btn-dark">Read the Journal</a>
     </div>
     <div class="jgrid" id="journalGrid"></div>
   </div>

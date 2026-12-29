@@ -6,7 +6,7 @@
       <a href="/collections/pain-therapy">Shop</a>
       <a href="/pages/about-us">Our Story</a>
       <a href="/pages/how-we-formulate">How We Formulate</a>
-      <a href="{% if blogs['journal'].articles_count > 0 %}{{ blogs['journal'].url }}{% else %}/#journal{% endif %}">Journal</a>
+      <a href="{% if blogs['journal'].handle == 'journal' %}{{ blogs['journal'].url }}{% else %}/#journal{% endif %}">Journal</a>
       <a href="/pages/faqs">FAQs</a>
       <a href="/pages/contact">Contact</a>
     </div>
